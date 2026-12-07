@@ -205,7 +205,11 @@
   }
   @keyframes glow { 50% { box-shadow: 0 6px 32px rgba(255,92,138,.85); } }
   #no {
-    background: rgba(255,255,255,.12);
+    /* رنگ پررنگ و ثابت که روی عکس و هر پس‌زمینه‌ای گم نشه */
+    background: #fff;
+    color: #3a1c4a;
+    border: 2px solid var(--pink);
+    box-shadow: 0 4px 18px rgba(0,0,0,.45);
     touch-action: none;
     z-index: 30;
   }
