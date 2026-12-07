@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1d1530">
+<title>یه پیام برای ریحون 💬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #1d1530;
+    --bg2: #3a1c4a;
+    --pink: #ff5c8a;
+    --pink2: #ff8fb0;
+    --bubble: #2f2545;
+    --text: #fbeef5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    background: radial-gradient(circle at 30% 10%, var(--bg2), var(--bg1) 70%) fixed;
+    color: var(--text);
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* عکس پس‌زمینه (bg.jpg) — اگه فایلش باشه خودکار فعال می‌شه */
+  #wallpaper {
+    position: absolute; inset: 0; z-index: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1s;
+  }
+  #wallpaper::after {
+    /* یه لایه‌ی تیره روی عکس که پیام‌ها خوانا بمونن */
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(29,21,48,.55), rgba(29,21,48,.75));
+  }
+  body.has-bg #wallpaper { opacity: 1; }
+  #chat > header, #msgs, #reply { position: relative; z-index: 1; }
+  body.has-bg header, body.has-bg #reply { background: rgba(29,21,48,.6); }
+  body.has-bg .them, body.has-bg .typing { background: rgba(47,37,69,.88); }
+
+  /* ستاره‌های چشمک‌زن پس‌زمینه */
+  .star {
+    position: fixed; width: 2px; height: 2px; border-radius: 50%;
+    background: #fff; opacity: .2; pointer-events: none;
+    animation: twinkle ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { to { opacity: .9; transform: scale(1.6); } }
+
+  /* ---------- صفحه‌ی اول: نوتیفیکیشن ---------- */
+  #lock {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.2rem; padding: 1.5rem;
+    transition: opacity .5s, transform .5s;
+  }
+  #lock.hide { opacity: 0; transform: scale(1.08); pointer-events: none; }
+  .clock { font-size: 4.2rem; font-weight: 900; letter-spacing: 2px; opacity: .9; }
+  .date { opacity: .6; margin-top: -1rem; }
+  .notif {
+    width: min(92vw, 400px);
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 22px;
+    padding: 1rem 1.1rem;
+    display: flex; gap: .8rem; align-items: center;
+    cursor: pointer;
+    animation: dropIn .7s cubic-bezier(.2,1.5,.4,1) .6s both, nudge 2.4s ease-in-out 2s infinite;
+  }
+  @keyframes dropIn { from { transform: translateY(-120px); opacity: 0; } }
+  @keyframes nudge { 0%,85%,100% { transform: none; } 90% { transform: rotate(-2deg); } 95% { transform: rotate(2deg); } }
+  .notif .icon {
+    width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--pink), #c77dff);
+    display: grid; place-items: center; font-size: 1.5rem;
+  }
+  .notif b { display: block; margin-bottom: 2px; }
+  .notif span { opacity: .75; font-size: .92rem; }
+  .tap-hint { opacity: .5; font-size: .85rem; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 50% { opacity: .15; } }
+
+  /* ---------- چت ---------- */
+  #chat {
+    position: fixed; inset: 0;
+    max-width: 480px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden;
+    transition: opacity .6s .2s;
+  }
+  #chat.show { opacity: 1; visibility: visible; }
+  header {
+    display: flex; align-items: center; gap: .75rem;
+    padding: calc(.8rem + env(safe-area-inset-top)) 1rem .8rem;
+    background: rgba(29,21,48,.75);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    z-index: 2;
+  }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), #ffb36b);
+    display: grid; place-items: center; font-size: 1.3rem;
+    position: relative;
+  }
+  .avatar::after {
+    content: ""; position: absolute; bottom: 1px; left: 1px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #4ade80; border: 2px solid var(--bg1);
+  }
+  header b { display: block; }
+  #status { font-size: .8rem; color: #4ade80; transition: color .3s; }
+
+  #msgs {
+    flex: 1; overflow-y: auto;
+    padding: 1rem .9rem 1.2rem;
+    display: flex; flex-direction: column; gap: .45rem;
+    scroll-behavior: smooth;
+  }
+  .day {
+    align-self: center; font-size: .75rem; opacity: .5;
+    background: rgba(255,255,255,.07); padding: .2rem .8rem; border-radius: 99px;
+    margin-bottom: .5rem;
+  }
+  .bubble {
+    max-width: 82%;
+    padding: .6rem .95rem;
+    border-radius: 20px;
+    line-height: 1.75;
+    font-size: 1rem;
+    animation: bubbleIn .35s cubic-bezier(.2,1.4,.4,1);
+    word-wrap: break-word;
+  }
+  @keyframes bubbleIn { from { transform: scale(.6) translateY(10px); opacity: 0; } }
+  /* پیام‌های من (از دید ریحون: دریافتی، سمت چپ) */
+  .them {
+    align-self: flex-end;
+    background: var(--bubble);
+    border-bottom-left-radius: 6px;
+    transform-origin: bottom left;
+  }
+  /* جواب ریحون (سمت راست) */
+  .me {
+    align-self: flex-start;
+    background: linear-gradient(135deg, var(--pink), #e0559a);
+    border-bottom-right-radius: 6px;
+    transform-origin: bottom right;
+  }
+  .sticker {
+    background: none !important;
+    font-size: 3.4rem; padding: 0 .2rem; line-height: 1.2;
+  }
+  .sys {
+    align-self: center; text-align: center;
+    font-size: .82rem; opacity: .7;
+    background: rgba(255,255,255,.07);
+    padding: .35rem .9rem; border-radius: 12px;
+    animation: bubbleIn .35s;
+  }
+  .typing {
+    align-self: flex-end;
+    background: var(--bubble);
+    border-radius: 20px; border-bottom-left-radius: 6px;
+    padding: .8rem 1rem;
+    display: flex; gap: 5px;
+  }
+  .typing i {
+    width: 8px; height: 8px; border-radius: 50%; background: #bfb3d6;
+    animation: dot 1s infinite;
+  }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 30% { transform: translateY(-6px); opacity: .5; } }
+
+  /* نوار جواب */
+  #reply {
+    padding: .9rem .9rem calc(.9rem + env(safe-area-inset-bottom));
+    background: rgba(29,21,48,.85);
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; gap: .7rem; justify-content: center; align-items: center;
+    min-height: 92px;
+    transform: translateY(110%);
+    transition: transform .5s cubic-bezier(.2,1.3,.4,1);
+  }
+  #reply.show { transform: none; }
+  #reply .hint { opacity: .45; font-size: .85rem; }
+  .btn {
+    font-family: inherit; font-weight: 700; font-size: 1.05rem;
+    border: none; border-radius: 99px; padding: .8rem 1.5rem;
+    cursor: pointer; color: #fff;
+    transition: transform .2s, font-size .25s, padding .25s, opacity .3s;
+  }
+  .btn:active { transform: scale(.94); }
+  #yes {
+    background: linear-gradient(135deg, var(--pink), #e0559a);
+    box-shadow: 0 6px 20px rgba(255,92,138,.45);
+    animation: glow 1.6s ease-in-out infinite;
+  }
+  @keyframes glow { 50% { box-shadow: 0 6px 32px rgba(255,92,138,.85); } }
+  #no {
+    background: rgba(255,255,255,.12);
+    touch-action: none;
+    z-index: 30;
+  }
+  #no.fleeing { position: fixed; margin: 0; transition: left .2s, top .2s, transform .25s, opacity .3s; }
+
+  /* ---------- جشن ---------- */
+  #party {
+    position: fixed; inset: 0; z-index: 40;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 1.5rem; gap: 1rem;
+    background: rgba(29,21,48,.6);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transition: opacity .6s;
+  }
+  #party.show { opacity: 1; pointer-events: auto; }
+  .big-heart {
+    font-size: 6rem;
+    animation: beat 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(255,92,138,.7));
+  }
+  @keyframes beat { 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } 60% { transform: scale(1); } }
+  #party h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); font-weight: 900; }
+  .meter-label { font-size: .9rem; opacity: .75; }
+  .meter {
+    width: min(80vw, 320px); height: 22px; border-radius: 99px;
+    background: rgba(255,255,255,.12); overflow: hidden;
+  }
+  .meter div {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, #ffb36b, var(--pink), #c77dff);
+    border-radius: 99px;
+    transition: width 2.5s cubic-bezier(.3,.8,.3,1);
+  }
+  #pct { font-size: 1.6rem; font-weight: 900; color: var(--pink2); min-height: 2.4rem; }
+  .final { opacity: 0; transition: opacity .8s; line-height: 2; }
+  .final.show { opacity: 1; }
+
+  .rain {
+    position: fixed; top: -50px; pointer-events: none; z-index: 45;
+    animation: fall linear forwards;
+  }
+  @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- ۱. صفحه‌ی قفل با نوتیفیکیشن -->
+<div id="lock">
+  <div class="clock" id="clock">--:--</div>
+  <div class="date" id="date"></div>
+  <div class="notif" id="notif">
+    <div class="icon">💌</div>
+    <div>
+      <b>عشقت 🙈</b>
+      <span>ریحون؟ یه لحظه وقت داری؟ 👀</span>
+    </div>
+  </div>
+  <div class="tap-hint">برای باز کردن روی پیام بزن</div>
+</div>
+
+<!-- ۲. چت -->
+<div id="chat">
+  <div id="wallpaper"></div>
+  <header>
+    <div class="avatar">🙈</div>
+    <div>
+      <b>عشقت</b>
+      <div id="status">آنلاین</div>
+    </div>
+  </header>
+  <div id="msgs">
+    <div class="day">امروز</div>
+  </div>
+  <div id="reply">
+    <span class="hint">صبر کن تا حرفام تموم شه... 🤫</span>
+  </div>
+</div>
+
+<!-- ۳. جشن -->
+<div id="party">
+  <div class="big-heart">💖</div>
+  <h1>بخشیده شدم!! 🥳</h1>
+  <div class="meter-label">میزان دوست داشتنم:</div>
+  <div class="meter"><div id="bar"></div></div>
+  <div id="pct"></div>
+  <div class="final" id="final">
+    عاشقتم ریحون 🌿<br>
+    مرسی که هستی 💛
+  </div>
+</div>
+
+<script>
+  /* =========================================
+     ✏️ پیام‌ها — اینجا رو هر جور خواستی عوض کن
+     پیامی که فقط یه ایموجی باشه، بزرگ (مثل استیکر) نشون داده می‌شه
+     ========================================= */
+  const MSGS = [
+    "ریحون جونم 🌿",
+    "می‌خواستم یه چیزی بهت بگم که شاید کم بهت می‌گم...",
+    "تو برام از خیلی چیزا مهم‌تری",
+    "خیلی بیشتر از اونی که فکرشو بکنی 💛",
+    "با تو حتی روزای معمولی و خسته‌کننده‌م هم قشنگ می‌شن 🌸",
+    "راستش یه اعترافم باید بکنم",
+    "🙈",
+    "بعضی وقتا خل می‌شم، بداخلاق می‌شم، یه جوری که خودمم خودمو نمی‌شناسم 😅",
+    "ولی می‌دونی چرا؟",
+    "چون اونقدر دوستت دارم که گاهی این همه حسو نمی‌تونم جمع کنم و بهم می‌ریزم",
+    "این اخلاق بد منه، نه تقصیر تو",
+    "و هیچ‌وقتم معنیش این نیست که کمتر دوستت دارم ❤️",
+    "دارم سعی می‌کنم بهترش کنم... تا اون موقع یه کوچولو تحملم کن",
+    "🥺",
+    "چون تو مهم‌ترین آدم زندگیمی 💖",
+    "پس...",
+    "منو می‌بخشی؟ 🥹"
+  ];
+  const AFTER_YES = ["وااااای 😍😍😍", "می‌دونستم دلت نمیاد 🥹", "عاشقتم ریحون 🌿"];
+
+  const NO_TEXTS = ["نه 😤", "مطمئنی؟", "واقعاً؟ 🥺", "دلت میاد؟", "نکن دیگه 😭", "😶", "🫥"];
+  const NO_SYS = [
+    "", "دکمه‌ی «نه» داره فرار می‌کنه 🏃",
+    "دکمه‌ی «نه» داره کوچیک می‌شه 🤏",
+    "دکمه‌ی «نه» ترسید 😨",
+    "دکمه‌ی «نه» داره از خجالت آب می‌شه 💧",
+    "دکمه‌ی «نه» دیگه نای فرار نداره 😮‍💨"
+  ];
+  const NO_LIMIT = 7; // بعد از این تعداد، دکمه‌ی نه کلاً غیب می‌شه
+
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const isEmojiOnly = (s) => !/[\p{L}\p{N}]/u.test(s) && s.trim().length <= 8;
+
+  /* ---------- عکس پس‌زمینه ----------
+     عکس رو با اسم bg.jpg کنار همین فایل بذار. اگه نباشه، همون آسمون شب می‌مونه */
+  const BG_FILE = "bg.jpg";
+  const bgImg = new Image();
+  bgImg.onload = () => {
+    $("wallpaper").style.backgroundImage = "url('" + BG_FILE + "')";
+    document.body.classList.add("has-bg");
+  };
+  bgImg.src = BG_FILE;
+
+  /* ---------- ستاره‌ها ---------- */
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+    s.style.animationDelay = (Math.random() * 3) + "s";
+    document.body.appendChild(s);
+  }
+
+  /* ---------- ساعت صفحه‌ی قفل ---------- */
+  function tickClock() {
+    const d = new Date();
+    $("clock").textContent = d.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit", hour12: false });
+    $("date").textContent = d.toLocaleDateString("fa-IR", { weekday: "long", day: "numeric", month: "long" });
+  }
+  tickClock();
+  setInterval(tickClock, 10000);
+
+  /* ---------- چت ---------- */
+  const msgs = $("msgs");
+  let fast = false;
+  msgs.addEventListener("click", () => { fast = true; });
+
+  function scrollDown() { msgs.scrollTop = msgs.scrollHeight; }
+
+  function addBubble(text, who) {
+    const b = document.createElement("div");
+    b.className = "bubble " + who + (isEmojiOnly(text) ? " sticker" : "");
+    b.textContent = text;
+    msgs.appendChild(b);
+    scrollDown();
+    if (navigator.vibrate && who === "them") navigator.vibrate(15);
+  }
+  function addSys(text) {
+    const s = document.createElement("div");
+    s.className = "sys";
+    s.textContent = text;
+    msgs.appendChild(s);
+    scrollDown();
+  }
+
+  async function typeAndSend(text) {
+    $("status").textContent = "در حال نوشتن...";
+    $("status").style.color = "#ff8fb0";
+    const t = document.createElement("div");
+    t.className = "typing";
+    t.innerHTML = "<i></i><i></i><i></i>";
+    msgs.appendChild(t);
+    scrollDown();
+    const wait = fast ? 250 : Math.min(600 + text.length * 35, 2200);
+    await sleep(wait);
+    t.remove();
+    addBubble(text, "them");
+    $("status").textContent = "آنلاین";
+    $("status").style.color = "#4ade80";
+    await sleep(fast ? 150 : 450);
+  }
+
+  async function runChat() {
+    await sleep(600);
+    for (const m of MSGS) await typeAndSend(m);
+    showReplyButtons();
+  }
+
+  $("notif").addEventListener("click", () => {
+    $("lock").classList.add("hide");
+    $("chat").classList.add("show");
+    runChat();
+  });
+
+  /* ---------- دکمه‌ها ---------- */
+  let noBtn, yesBtn, tries = 0, lastFlee = 0;
+
+  function showReplyButtons() {
+    const r = $("reply");
+    r.innerHTML = "";
+    yesBtn = document.createElement("button");
+    yesBtn.className = "btn"; yesBtn.id = "yes"; yesBtn.textContent = "آره، می‌بخشمت 💖";
+    noBtn = document.createElement("button");
+    noBtn.className = "btn"; noBtn.id = "no"; noBtn.textContent = "نه 😤";
+    r.append(yesBtn, noBtn);
+    r.classList.add("show");
+
+    noBtn.addEventListener("mouseenter", flee);
+    noBtn.addEventListener("touchstart", flee, { passive: false });
+    noBtn.addEventListener("pointerdown", flee);
+    noBtn.addEventListener("click", flee);
+    yesBtn.addEventListener("click", sayYes);
+  }
+
+  function flee(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const now = Date.now();
+    if (now - lastFlee < 250) return;
+    lastFlee = now;
+    tries++;
+
+    if (NO_SYS[tries]) addSys(NO_SYS[tries]);
+
+    // آره بزرگ‌تر می‌شه
+    const s = Math.min(1 + tries * 0.1, 1.5);
+    yesBtn.style.fontSize = (1.05 * s) + "rem";
+    yesBtn.style.padding = (0.8 * s) + "rem " + (1.5 * s) + "rem";
+
+    if (tries >= NO_LIMIT) {
+      noBtn.style.transform = "scale(0) rotate(180deg)";
+      noBtn.style.opacity = "0";
+      setTimeout(() => noBtn.remove(), 350);
+      addSys("دکمه‌ی «نه» غیب شد 💨 دیگه فقط یه راه مونده 😌");
+      return;
+    }
+
+    noBtn.textContent = NO_TEXTS[Math.min(tries, NO_TEXTS.length - 1)];
+    const rect = noBtn.getBoundingClientRect();
+    if (!noBtn.classList.contains("fleeing")) {
+      noBtn.style.left = rect.left + "px";
+      noBtn.style.top = rect.top + "px";
+      noBtn.classList.add("fleeing");
+      document.body.appendChild(noBtn);
+      noBtn.getBoundingClientRect();
+    }
+    // هر بار کوچیک‌تر
+    noBtn.style.transform = "scale(" + Math.max(1 - tries * 0.1, 0.45) + ")";
+
+    const pad = 14;
+    const maxX = innerWidth - rect.width - pad;
+    const maxY = innerHeight - rect.height - pad;
+    const yes = yesBtn.getBoundingClientRect();
+    let x, y, g = 0;
+    do {
+      x = pad + Math.random() * Math.max(maxX - pad, 1);
+      y = pad + 70 + Math.random() * Math.max(maxY - pad - 70, 1); // زیر هدر
+      g++;
+    } while (g < 40 && (
+      (x + rect.width > yes.left - 20 && x < yes.right + 20 && y + rect.height > yes.top - 20 && y < yes.bottom + 20) ||
+      Math.hypot(x - rect.left, y - rect.top) < 110
+    ));
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  addEventListener("resize", () => {
+    if (!noBtn || !noBtn.classList.contains("fleeing")) return;
+    const r = noBtn.getBoundingClientRect();
+    noBtn.style.left = Math.max(12, Math.min(r.left, innerWidth - r.width - 12)) + "px";
+    noBtn.style.top = Math.max(12, Math.min(r.top, innerHeight - r.height - 12)) + "px";
+  });
+
+  async function sayYes() {
+    if (noBtn) noBtn.remove();
+    $("reply").classList.remove("show");
+    addBubble("آره، می‌بخشمت 💖", "me");
+    fast = false;
+    await sleep(700);
+    for (const m of AFTER_YES) await typeAndSend(m);
+    await sleep(500);
+    party();
+  }
+
+  /* ---------- جشن ---------- */
+  const RAIN = ["💖", "💕", "🌿", "✨", "🌸", "💗", "🥰"];
+  function rain(n) {
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const d = document.createElement("div");
+        d.className = "rain";
+        d.textContent = RAIN[Math.floor(Math.random() * RAIN.length)];
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.fontSize = (16 + Math.random() * 26) + "px";
+        d.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 6000);
+      }, i * 70);
+    }
+  }
+
+  async function party() {
+    $("party").classList.add("show");
+    if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+    rain(60);
+    await sleep(500);
+    $("bar").style.width = "100%";
+    const pct = $("pct");
+    const fa = (n) => n.toLocaleString("fa-IR");
+    for (let i = 0; i <= 100; i += 4) { pct.textContent = fa(i) + "٪"; await sleep(90); }
+    await sleep(500);
+    pct.textContent = "۱۰۰٪... نه صبر کن 🤔"; await sleep(1100);
+    pct.textContent = "۲۰۰۰٪ 😳"; await sleep(900);
+    pct.textContent = "اندازه نداره ∞"; rain(40);
+    await sleep(600);
+    $("final").classList.add("show");
+    // تپ روی صفحه = بارون قلب بیشتر
+    $("party").addEventListener("click", () => rain(25));
+  }
+</script>
+</body>
+</html>
