@@ -3,504 +3,414 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ffe8d9">
-<title>یه استراحت کوچولو ☕</title>
+<meta name="theme-color" content="#070b1f">
+<title>آسمون برات یه پیغام داره ✨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #4a2a2a;
-    --coral: #ff6b6b;
-    --pink: #ff5c8a;
-    --pink-dark: #e23d6d;
-    --cream: #fff7ef;
-  }
+  :root { --gold: #ffd98a; --pink: #ff7aa8; --text: #f4ecff; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
     font-family: "Vazirmatn", Tahoma, sans-serif;
-    color: var(--ink);
-    background: linear-gradient(170deg, #ffe8d9 0%, #ffd9e2 55%, #fff1d6 100%) fixed;
+    color: var(--text);
+    background: radial-gradient(ellipse at 50% 120%, #3b1d5e 0%, #141235 45%, #070b1f 100%) fixed;
     overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     -webkit-user-select: none; user-select: none;
     -webkit-touch-callout: none;
   }
-  .screen {
-    position: fixed; inset: 0;
-    display: none;
-    flex-direction: column; align-items: center; justify-content: center;
-    text-align: center;
-    padding: calc(1.5rem + env(safe-area-inset-top)) 1.4rem calc(1.5rem + env(safe-area-inset-bottom));
-  }
-  .screen.active { display: flex; animation: pop .5s cubic-bezier(.2,1.4,.4,1); }
-  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+  canvas { position: fixed; inset: 0; z-index: 0; }
 
-  h1 { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 900; line-height: 1.5; }
-  .sub { font-size: 1.05rem; opacity: .8; margin: .6rem 0 1.8rem; line-height: 1.9; }
+  /* ---------- شروع ---------- */
+  #intro {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 1.5rem; gap: .4rem;
+    transition: opacity .8s;
+  }
+  #intro.hide { opacity: 0; pointer-events: none; }
+  #intro .moon { font-size: 4.5rem; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(255,217,138,.6)); }
+  @keyframes float { 50% { transform: translateY(-12px) rotate(-6deg); } }
+  #intro h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 900; margin-top: 1rem; line-height: 1.6; }
+  #intro p { opacity: .75; line-height: 2; margin-bottom: 1.6rem; }
 
   .btn {
-    font-family: inherit; font-size: 1.15rem; font-weight: 700;
-    border: none; border-radius: 999px; padding: .85rem 2.1rem;
-    cursor: pointer; color: #fff;
-    background: var(--pink);
-    box-shadow: 0 6px 0 var(--pink-dark), 0 12px 25px rgba(226,61,109,.35);
-    transition: transform .15s, font-size .25s, padding .25s;
+    font-family: inherit; font-size: 1.1rem; font-weight: 700;
+    border: 1px solid rgba(255,217,138,.6);
+    border-radius: 999px; padding: .85rem 2rem;
+    cursor: pointer; color: #1b1440;
+    background: linear-gradient(135deg, #fff1c9, var(--gold));
+    box-shadow: 0 0 25px rgba(255,217,138,.45);
+    animation: glow 2s ease-in-out infinite;
   }
-  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--pink-dark); }
+  .btn:active { transform: scale(.95); }
+  @keyframes glow { 50% { box-shadow: 0 0 45px rgba(255,217,138,.85); } }
 
-  /* ---------- ۱. ایست! ---------- */
-  .stop {
-    font-size: 6rem;
-    animation: shake 1.8s ease-in-out infinite;
-    margin-bottom: 1rem;
-  }
-  @keyframes shake {
-    0%, 60%, 100% { transform: rotate(0); }
-    65% { transform: rotate(-14deg); } 75% { transform: rotate(12deg); }
-    85% { transform: rotate(-8deg); } 95% { transform: rotate(5deg); }
-  }
-
-  /* ---------- ۲. چای ---------- */
-  .cup-wrap { position: relative; width: 170px; height: 210px; margin-bottom: 1.4rem; }
-  .steam {
-    position: absolute; bottom: 150px; width: 10px; height: 50px;
-    border-radius: 10px; background: rgba(255,255,255,.9);
-    filter: blur(5px); opacity: 0;
-    animation: steam 2.4s ease-in-out infinite;
-  }
-  .steam:nth-child(1) { left: 45px; animation-delay: 0s; }
-  .steam:nth-child(2) { left: 78px; animation-delay: .8s; }
-  .steam:nth-child(3) { left: 111px; animation-delay: 1.6s; }
-  .steam { display: none; }
-  .cup-wrap.full .steam { display: block; }
-  @keyframes steam {
-    0% { transform: translateY(0) scaleX(1); opacity: 0; }
-    30% { opacity: .9; }
-    100% { transform: translateY(-60px) scaleX(2.2); opacity: 0; }
-  }
-  .cup {
-    position: absolute; bottom: 20px; left: 20px;
-    width: 130px; height: 130px;
-    background: #fff;
-    border-radius: 6px 6px 50px 50px;
-    overflow: hidden;
-    box-shadow: inset 0 -8px 0 rgba(0,0,0,.05), 0 12px 25px rgba(0,0,0,.12);
-  }
-  .tea {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    height: 0;
-    background: linear-gradient(180deg, #d9772b, #a8481a);
-    transition: height 2.4s cubic-bezier(.4,.1,.3,1);
-  }
-  .cup-wrap.full .tea { height: 82%; }
-  .handle {
-    position: absolute; bottom: 60px; left: -6px;
-    width: 42px; height: 52px;
-    border: 11px solid #fff; border-right: none;
-    border-radius: 30px 0 0 30px;
-    box-shadow: -4px 6px 10px rgba(0,0,0,.08);
-  }
-  .heart-on-cup {
-    position: absolute; bottom: 62px; left: 68px;
-    font-size: 2rem; z-index: 2;
-    opacity: 0; transition: opacity .6s 2.2s, transform .6s 2.2s;
-    transform: scale(.3);
-  }
-  .cup-wrap.full .heart-on-cup { opacity: 1; transform: scale(1); }
-  .saucer {
-    position: absolute; bottom: 8px; left: 0; width: 170px; height: 22px;
-    background: #fff; border-radius: 50%;
-    box-shadow: 0 8px 18px rgba(0,0,0,.1);
-  }
-  .fade-late { opacity: 0; transition: opacity .8s; pointer-events: none; }
-  .fade-late.show { opacity: 1; pointer-events: auto; }
-
-  /* ---------- ۳. استوری‌ها ---------- */
-  #stories { padding: 0; justify-content: stretch; }
-  .bars {
-    position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px;
-    display: flex; gap: 5px; z-index: 3;
-    direction: ltr;
-  }
-  .bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.45); overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: #fff; }
-  .story {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 2rem 1.6rem;
-    color: #fff;
-    transition: background .6s;
-  }
-  .story .emoji { font-size: 6rem; margin-bottom: 1.2rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,.2)); }
-  .story .emoji.anim { animation: bounceIn .7s cubic-bezier(.2,1.6,.4,1); }
-  @keyframes bounceIn { from { transform: scale(0) rotate(-30deg); } }
-  .story h2 {
-    font-size: clamp(1.8rem, 8vw, 2.5rem); font-weight: 900; line-height: 1.5;
-    text-shadow: 0 3px 12px rgba(0,0,0,.18);
-  }
-  .story p {
-    font-size: 1.15rem; line-height: 2; margin-top: .8rem; opacity: .95;
-    text-shadow: 0 2px 8px rgba(0,0,0,.15);
-  }
-  .story .txt.anim { animation: rise .7s ease .15s both; }
-  @keyframes rise { from { transform: translateY(25px); opacity: 0; } }
-  .story.final h2 { font-size: clamp(2.3rem, 11vw, 3.4rem); }
-  .story.final .txt.anim { animation: stampIn .6s cubic-bezier(.2,1.6,.4,1) .2s both; }
-  @keyframes stampIn { from { transform: scale(2.5) rotate(-8deg); opacity: 0; } }
-  .tap-hint {
-    position: absolute; bottom: calc(22px + env(safe-area-inset-bottom));
-    left: 0; right: 0; text-align: center;
-    color: #fff; opacity: .75; font-size: .85rem;
-    animation: blink 1.6s infinite;
-  }
-  @keyframes blink { 50% { opacity: .25; } }
-
-  /* ---------- ۴. سند ---------- */
-  #cert { overflow-y: auto; justify-content: flex-start; }
-  .paper {
-    margin: auto 0;
-    width: min(94vw, 420px);
-    background: var(--cream);
-    border-radius: 18px;
-    padding: 1.6rem 1.3rem 1.4rem;
-    box-shadow: 0 18px 45px rgba(74,42,42,.18);
-    border: 3px double #e9b9a6;
-    position: relative;
-    text-align: center;
-  }
-  .paper h3 { font-size: 1.45rem; font-weight: 900; margin-bottom: .2rem; }
-  .paper .no { font-size: .75rem; opacity: .5; margin-bottom: 1rem; }
-  .paper .photo {
-    width: 110px; height: 110px; border-radius: 50%;
-    object-fit: cover; border: 4px solid #fff;
-    box-shadow: 0 6px 16px rgba(0,0,0,.15);
-    margin-bottom: .8rem;
-  }
-  .paper .body { line-height: 2.1; font-size: 1rem; }
-  .paper .body b { color: var(--pink-dark); }
-  .paper ol { text-align: right; margin: .8rem 1.2rem 0 0; line-height: 2.1; font-size: .95rem; }
-  .sign-row {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-top: 1.2rem; font-size: .85rem; opacity: .85;
-  }
-  .sign-row .line { border-top: 1.5px dashed #c99; padding-top: .3rem; min-width: 110px; }
-  #herSign {
-    font-size: 1.5rem; font-weight: 900; color: var(--pink-dark);
-    min-height: 2.2rem; transform: rotate(-6deg);
-    opacity: 0; transition: opacity .6s;
-  }
-  #herSign.show { opacity: 1; }
-  .stamp {
-    position: absolute; top: 46%; left: 50%;
-    transform: translate(-50%, -50%) rotate(-14deg) scale(3);
-    border: 5px solid rgba(226,61,109,.85);
-    color: rgba(226,61,109,.85);
-    font-weight: 900; font-size: 1.6rem;
-    padding: .3rem 1.1rem; border-radius: 12px;
-    opacity: 0; pointer-events: none;
-    background: rgba(255,247,239,.6);
-    white-space: nowrap;
-  }
-  .stamp.show { animation: stamp .45s cubic-bezier(.3,1.5,.5,1) forwards; }
-  @keyframes stamp { to { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: 1; } }
-  .shake { animation: paperShake .35s; }
-  @keyframes paperShake { 25% { transform: translate(-4px, 3px); } 50% { transform: translate(4px, -3px); } 75% { transform: translate(-2px, 2px); } }
-
-  .cert-btns {
-    display: flex; gap: .9rem; justify-content: center; align-items: center;
-    margin-top: 1.4rem; min-height: 64px; flex-wrap: wrap;
-  }
-  #no {
-    font-family: inherit; font-size: 1.05rem; font-weight: 700;
-    border-radius: 999px; padding: .8rem 1.5rem; cursor: pointer;
-    background: #fff; color: var(--ink);
-    border: 2px solid var(--pink);
-    box-shadow: 0 4px 16px rgba(0,0,0,.25);
-    touch-action: none; z-index: 50;
-  }
-  #no.fleeing { position: fixed; margin: 0; transition: left .2s, top .2s, transform .25s, opacity .3s; }
-  .no-msg { min-height: 1.6rem; margin-top: .8rem; font-weight: 700; color: var(--pink-dark); font-size: .95rem; }
-
-  .final-msg {
-    margin-top: 1.2rem; line-height: 2; font-weight: 700;
+  /* ---------- راهنما و شمارنده ---------- */
+  #hud {
+    position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 0; right: 0;
+    text-align: center; z-index: 5;
     opacity: 0; transition: opacity .8s;
+    pointer-events: none;
   }
-  .final-msg.show { opacity: 1; }
+  #hud.show { opacity: 1; }
+  #hud b { display: block; font-size: 1.05rem; }
+  #hud span { font-size: .85rem; opacity: .65; }
+
+  /* ---------- ستاره‌های قابل لمس ---------- */
+  .star {
+    position: fixed; z-index: 4;
+    width: 52px; height: 52px; margin: -26px 0 0 -26px;
+    border: none; background: none; cursor: pointer;
+    display: grid; place-items: center;
+    opacity: 0; transform: scale(0);
+    transition: opacity .6s, transform .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  .star.in { opacity: 1; transform: scale(1); }
+  .star i {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px 3px rgba(255,255,255,.8), 0 0 24px 8px rgba(170,180,255,.45);
+    animation: pulse 1.8s ease-in-out infinite;
+    transition: background .4s, box-shadow .4s, width .4s, height .4s;
+  }
+  .star:nth-child(odd) i { animation-delay: .6s; }
+  @keyframes pulse { 50% { transform: scale(1.5); } }
+  .star.lit i {
+    width: 14px; height: 14px;
+    background: var(--gold);
+    box-shadow: 0 0 14px 5px rgba(255,217,138,.95), 0 0 40px 14px rgba(255,122,168,.5);
+    animation: none;
+  }
+  .star.lit { pointer-events: none; }
+  .burst {
+    position: fixed; z-index: 3; pointer-events: none;
+    width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    animation: burst .7s ease-out forwards;
+  }
+  @keyframes burst { to { transform: scale(9); opacity: 0; } }
+
+  /* ---------- کارت پیام ---------- */
+  #card {
+    position: fixed; z-index: 6;
+    left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    width: min(92vw, 420px);
+    transform: translate(-50%, 140%);
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 22px;
+    padding: 1.1rem 1.3rem;
+    text-align: center;
+    line-height: 2;
+    font-size: 1.12rem;
+    transition: transform .5s cubic-bezier(.2,1.3,.4,1);
+    pointer-events: none;
+  }
+  #card.show { transform: translate(-50%, 0); }
+  #card .n { font-size: .78rem; color: var(--gold); opacity: .9; }
+  #card.swap #msg { animation: swap .45s; }
+  @keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- پایان ---------- */
+  #photo {
+    position: fixed; z-index: 3;
+    border-radius: 50%; object-fit: cover;
+    border: 3px solid rgba(255,217,138,.8);
+    box-shadow: 0 0 40px rgba(255,122,168,.6);
+    opacity: 0; transform: scale(.4);
+    transition: opacity 1.2s, transform 1.2s cubic-bezier(.2,1.3,.4,1);
+    pointer-events: none;
+  }
+  #photo.show { opacity: 1; transform: scale(1); }
+  #ending {
+    position: fixed; left: 0; right: 0; z-index: 6;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    text-align: center; padding: 0 1.4rem;
+    opacity: 0; transition: opacity 1s;
+    pointer-events: none;
+  }
+  #ending.show { opacity: 1; pointer-events: auto; }
+  #ending h2 { font-size: clamp(1.4rem, 6vw, 1.9rem); font-weight: 900; color: var(--gold); text-shadow: 0 0 20px rgba(255,217,138,.5); }
+  #ending p { line-height: 2; opacity: .85; margin: .4rem 0 1.1rem; }
+  #wish {
+    opacity: 0; transition: opacity 1s;
+    font-size: 1.15rem; line-height: 2.1; font-weight: 700;
+  }
+  #wish.show { opacity: 1; }
 
   .rain {
-    position: fixed; top: -50px; pointer-events: none; z-index: 60;
+    position: fixed; top: -50px; pointer-events: none; z-index: 8;
     animation: fall linear forwards;
   }
-  @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+  @keyframes fall { to { transform: translateY(115vh) rotate(300deg); } }
 </style>
 </head>
 <body>
 
-<!-- ۱. ایست -->
-<section class="screen active" id="s-stop">
-  <div class="stop">🛑</div>
-  <h1>ریحون! دست نگه دار</h1>
-  <p class="sub">۵ دقیقه استراحت اجباری<br>دستور مستقیم از طرف من 😌</p>
-  <button class="btn" id="b-stop">چشم 🫡</button>
-</section>
+<canvas id="sky"></canvas>
 
-<!-- ۲. چای -->
-<section class="screen" id="s-tea">
-  <div class="cup-wrap" id="cup">
-    <div class="steam"></div><div class="steam"></div><div class="steam"></div>
-    <div class="saucer"></div>
-    <div class="handle"></div>
-    <div class="cup"><div class="tea"></div></div>
-    <div class="heart-on-cup">🤍</div>
-  </div>
-  <h1>یه چای داغ از طرف من ☕</h1>
-  <p class="sub fade-late" id="tea-sub">خسته نباشی خانمم 💛<br>بشین، یه نفس بکش، این چند دقیقه مال خودته</p>
-  <button class="btn fade-late" id="b-tea">مرسیییی 😍</button>
-</section>
+<div id="intro">
+  <div class="moon">🌙</div>
+  <h1>ریحون، آسمون برات<br>یه پیغام داره ✨</h1>
+  <p>ستاره‌ها رو یکی‌یکی لمس کن<br>هر کدوم یه حرف از دل من دارن</p>
+  <button class="btn" id="start">بزن بریم 🔭</button>
+</div>
 
-<!-- ۳. استوری‌ها -->
-<section class="screen" id="stories">
-  <div class="bars" id="bars"></div>
-  <div class="story" id="story">
-    <div class="emoji" id="st-emoji"></div>
-    <div class="txt" id="st-txt"><h2 id="st-title"></h2><p id="st-sub"></p></div>
-  </div>
-  <div class="tap-hint" id="tap-hint">برای بعدی بزن 👆 · برای مکث نگه دار</div>
-</section>
+<div id="hud"><b id="hud-title">ستاره‌ها رو پیدا کن ✨</b><span id="hud-count"></span></div>
 
-<!-- ۴. سند -->
-<section class="screen" id="cert">
-  <div class="paper" id="paper">
-    <h3>📜 سند رسمی</h3>
-    <div class="no">شماره‌ی سند: ۱ از ۱ (نسخه‌ی دیگه‌ای نداره)</div>
-    <img class="photo" src="bg.jpg" alt="" onerror="this.remove()">
-    <div class="body">
-      بدین‌وسیله تأیید می‌شود که<br>
-      <b>ریحون</b> از امروز تا همیشه<br>
-      <b>فقط و فقط برای منه</b> 💖
-    </div>
-    <ol>
-      <li>خنده‌هات اولویتشون با منه 😏</li>
-      <li>روزی حداقل یه بار باید دلت برام تنگ بشه</li>
-      <li>هیچ‌کس حق نداره اندازه‌ی من دوستت داشته باشه (چون نمی‌تونه) 😌</li>
-    </ol>
-    <div class="sign-row">
-      <div><div id="herSign">ریحون ✍️</div><div class="line">امضای ریحون</div></div>
-      <div><div style="font-size:1.4rem; transform:rotate(-6deg)">✍️ من</div><div class="line">امضای من</div></div>
-    </div>
-    <div class="stamp" id="stamp">تأیید شد 💖</div>
-  </div>
-  <div class="cert-btns" id="cert-btns">
-    <button class="btn" id="yes">قبول دارم، امضا می‌کنم ✍️</button>
-    <button id="no">قبول ندارم 🙄</button>
-  </div>
-  <div class="no-msg" id="no-msg"></div>
-  <div class="final-msg" id="final-msg">
-    حالا برو به کارت برس قهرمان 💪<br>
-    فقط حواست باشه یکی اینجا دلش برات تنگه 😘
-  </div>
-</section>
+<div id="stars"></div>
+
+<div id="card"><div class="n" id="card-n"></div><div id="msg"></div></div>
+
+<img id="photo" src="bg.jpg" alt="" onerror="this.remove()">
+
+<div id="ending">
+  <h2>صورت فلکی «ریحون» 🌿</h2>
+  <p>از امروز یه گوشه از آسمون به اسم توئه<br>همون‌جوری که همه‌ی دل من به اسم توئه</p>
+  <button class="btn" id="wish-btn">یه آرزو کن 🌠</button>
+  <div id="wish"></div>
+</div>
 
 <script>
   /* =========================================
-     ✏️ متن استوری‌ها — هر جور خواستی عوضشون کن
+     ✏️ حرف‌های هر ستاره — هر جور خواستی عوضشون کن (۱۲ تا)
      ========================================= */
-  const STORIES = [
-    { e: "🌿", t: "خسته نباشی خانمم", s: "می‌دونم الان کلی کار سرته...", bg: "linear-gradient(160deg,#ff9a8b,#ff6a88)" },
-    { e: "🫶", t: "فقط اومدم یه چیزی یادت بندازم", s: "", bg: "linear-gradient(160deg,#f6a6c1,#c86dd7)" },
-    { e: "💛", t: "خیلی دوستت دارم", s: "خیلی‌تر از دیروز، کمتر از فردا", bg: "linear-gradient(160deg,#ffb36b,#ff6b6b)" },
-    { e: "😤", t: "روت حساسم، خیلی زیاد", s: "اونقدر که اگه یه نسیم هم بهت بخوره، حسودیم می‌شه 🌬️", bg: "linear-gradient(160deg,#ff6b6b,#c0392b)" },
-    { e: "🥰", t: "همه‌جوره می‌خوامت", s: "خندون، خسته، اخمو، خواب‌آلود، گرسنه...<br>همه‌ی نسخه‌هاتو", bg: "linear-gradient(160deg,#a18cd1,#fbc2eb)" },
-    { e: "🔒", t: "و یه چیز خیلی مهم...", s: "", bg: "linear-gradient(160deg,#434343,#7a2e4a)" },
-    { e: "💖", t: "تو فقط برای منیییی", s: "😤💍", bg: "linear-gradient(160deg,#ff5c8a,#ff9a8b)", final: true }
+  const LINES = [
+    "صبحم با فکر تو شروع می‌شه و شبم با فکر تو تموم 🌙",
+    "خنده‌ت قشنگ‌ترین صدای دنیاست 🎶",
+    "وقتی کنارمی، هیچی کم ندارم 🤍",
+    "تو خونه‌ی منی، هر جا که باشی 🏡",
+    "چشماتو که می‌بینم، همه‌ی خستگیم در میره ✨",
+    "اگه هزار بار دیگه به دنیا بیام، باز هم تو رو انتخاب می‌کنم 💍",
+    "دستاتو که می‌گیرم، دنیا آروم می‌شه 🤝",
+    "تو همون دعایی هستی که مستجاب شد 🙏",
+    "بودنت بزرگ‌ترین شانس زندگیمه 🍀",
+    "هر روز یه دلیل تازه پیدا می‌کنم که بیشتر دوستت داشته باشم 💛",
+    "حتی وقتی نیستی، تو همه‌ی لحظه‌هامی 🌸",
+    "ریحون، تو همه‌ی دنیای منی 🌍💖"
   ];
-
-  const NO_TEXTS = ["قبول ندارم 🙄", "مطمئنی؟ 🤨", "عه؟ 😳", "دوباره بخون 📜", "😶", "🫥"];
-  const NO_MSGS = ["", "این دکمه رو قبلاً دیدی، می‌دونی چی میشه 😏", "سند رسمیه‌ها، شوخی نداره 📜", "اعتراض رد شد ❌", "دکمه داره ناپدید می‌شه 💧", ""];
-  const NO_LIMIT = 6;
+  const WISH = "آرزوی من؟<br>اینکه تا آخر دنیا، دستت تو دست من باشه 💫<br>عاشقتم ریحون 🌿";
 
   const $ = (id) => document.getElementById(id);
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-  function show(id) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    $(id).classList.add("active");
+  const fa = (n) => n.toLocaleString("fa-IR");
+  const N = LINES.length;
+
+  /* ---------- آسمون (canvas) ---------- */
+  const cv = $("sky"), ctx = cv.getContext("2d");
+  let W, H, DPR, bgStars = [], shooters = [];
+  let pts = [];              // نقطه‌های قلب
+  let lineProgress = 0;      // ۰ تا N: چند تا خط کشیده شده
+  let heartGlow = 0;
+
+  function heartPoints() {
+    const s = Math.min(W * 0.88, H * 0.55) / 34;
+    const cx = W / 2, cy = H * 0.40;
+    const out = [];
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      out.push({ x: cx + x * s, y: cy - y * s });
+    }
+    return { out, s, cx, cy };
   }
 
-  /* ---------- ۱ → ۲ ---------- */
-  $("b-stop").addEventListener("click", async () => {
-    show("s-tea");
-    await sleep(300);
-    $("cup").classList.add("full");
-    await sleep(2400);
-    $("tea-sub").classList.add("show");
-    await sleep(900);
-    $("b-tea").classList.add("show");
-  });
+  let heart;
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    bgStars = Array.from({ length: Math.round(W * H / 3500) }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.3 + .2, p: Math.random() * Math.PI * 2, sp: .5 + Math.random() * 1.5
+    }));
+    heart = heartPoints();
+    pts = heart.out;
+    starEls.forEach((el, i) => { el.style.left = pts[i].x + "px"; el.style.top = pts[i].y + "px"; });
+    placePhoto();
+  }
 
-  /* ---------- ۲ → ۳: استوری‌ها ---------- */
-  $("b-tea").addEventListener("click", () => { show("stories"); startStories(); });
+  function draw(time) {
+    ctx.clearRect(0, 0, W, H);
+    const t = time / 1000;
 
-  let idx = -1, elapsed = 0, duration = 0, paused = false, last = 0, done = false;
-  const bars = [];
+    // ستاره‌های ریز پس‌زمینه
+    for (const s of bgStars) {
+      ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * s.sp + s.p));
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
-  function startStories() {
-    const box = $("bars");
-    STORIES.forEach(() => {
-      const b = document.createElement("div");
-      b.className = "bar";
-      b.innerHTML = "<i></i>";
-      box.appendChild(b);
-      bars.push(b.firstChild);
+    // شهاب‌ها
+    if (Math.random() < .006) addShooter(false);
+    shooters = shooters.filter(sh => sh.life < sh.max);
+    for (const sh of shooters) {
+      sh.life++;
+      sh.x += sh.vx; sh.y += sh.vy;
+      const a = 1 - sh.life / sh.max;
+      const g = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * sh.len, sh.y - sh.vy * sh.len);
+      g.addColorStop(0, "rgba(255,240,200," + a + ")");
+      g.addColorStop(1, "rgba(255,240,200,0)");
+      ctx.strokeStyle = g; ctx.lineWidth = sh.w; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * sh.len, sh.y - sh.vy * sh.len); ctx.stroke();
+    }
+
+    // خط‌های قلب
+    if (lineProgress > 0 && pts.length) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,217,138,.85)";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "rgba(255,122,168,.9)";
+      ctx.shadowBlur = 12 + heartGlow * 18;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      const full = Math.floor(lineProgress);
+      for (let i = 1; i <= full && i <= N; i++) { const p = pts[i % N]; ctx.lineTo(p.x, p.y); }
+      if (full < N) {
+        const a = pts[full % N], b = pts[(full + 1) % N], f = lineProgress - full;
+        ctx.lineTo(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f);
+      }
+      ctx.stroke();
+      if (heartGlow > 0) {
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255,122,168," + (heartGlow * .18) + ")";
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function addShooter(big) {
+    const fromLeft = Math.random() < .5;
+    shooters.push({
+      x: fromLeft ? Math.random() * W * .4 : W * .6 + Math.random() * W * .4,
+      y: Math.random() * H * .3,
+      vx: (fromLeft ? 1 : -1) * (big ? 9 : 6 + Math.random() * 4),
+      vy: big ? 4.5 : 2.5 + Math.random() * 2,
+      len: big ? 22 : 12, w: big ? 3.5 : 1.6,
+      life: 0, max: big ? 110 : 60
     });
-    goTo(0);
-    last = performance.now();
-    requestAnimationFrame(loop);
   }
 
-  function goTo(i) {
-    if (i >= STORIES.length) { finishStories(); return; }
-    idx = i; elapsed = 0;
-    const st = STORIES[i];
-    const txtLen = (st.t + st.s).length;
-    duration = st.final ? 4500 : Math.min(2800 + txtLen * 45, 6500);
-    bars.forEach((b, k) => b.style.width = k < i ? "100%" : "0");
-
-    const story = $("story");
-    story.style.background = st.bg;
-    story.classList.toggle("final", !!st.final);
-    const em = $("st-emoji"), tx = $("st-txt");
-    em.classList.remove("anim"); tx.classList.remove("anim");
-    void em.offsetWidth; // restart animations
-    em.textContent = st.e;
-    $("st-title").textContent = st.t;
-    $("st-sub").innerHTML = st.s;
-    em.classList.add("anim"); tx.classList.add("anim");
-    if (i > 0) $("tap-hint").style.display = "none";
-    if (st.final) { rain(40); if (navigator.vibrate) navigator.vibrate([40, 30, 40]); }
+  /* ---------- ستاره‌های قابل لمس ---------- */
+  const starEls = [];
+  let litCount = 0;
+  const box = $("stars");
+  for (let i = 0; i < N; i++) {
+    const b = document.createElement("button");
+    b.className = "star";
+    b.setAttribute("aria-label", "ستاره");
+    b.innerHTML = "<i></i>";
+    b.addEventListener("click", () => lightStar(i));
+    box.appendChild(b);
+    starEls.push(b);
   }
 
-  function loop(now) {
-    if (done) return;
-    if (!paused) elapsed += now - last;
-    last = now;
-    const p = Math.min(elapsed / duration, 1);
-    if (bars[idx]) bars[idx].style.width = (p * 100) + "%";
-    if (p >= 1) goTo(idx + 1);
-    requestAnimationFrame(loop);
+  // هر ستاره‌ای رو لمس کنه، حرف بعدی به ترتیب نشون داده می‌شه
+  function lightStar(i) {
+    const el = starEls[i];
+    if (el.classList.contains("lit")) return;
+    el.classList.add("lit");
+    const burst = document.createElement("div");
+    burst.className = "burst";
+    burst.style.left = pts[i].x + "px"; burst.style.top = pts[i].y + "px";
+    document.body.appendChild(burst);
+    setTimeout(() => burst.remove(), 800);
+    if (navigator.vibrate) navigator.vibrate(12);
+
+    const card = $("card");
+    $("msg").textContent = LINES[litCount];
+    litCount++;
+    $("card-n").textContent = "ستاره‌ی " + fa(litCount) + " از " + fa(N);
+    $("hud-count").textContent = litCount < N ? fa(N - litCount) + " تا ستاره‌ی دیگه مونده" : "";
+    card.classList.add("show");
+    card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+
+    if (litCount === N) finale();
   }
 
-  // تپ = بعدی · نگه داشتن = مکث
-  let downAt = 0;
-  const storiesEl = $("stories");
-  storiesEl.addEventListener("pointerdown", () => { downAt = Date.now(); paused = true; });
-  storiesEl.addEventListener("pointerup", () => {
-    paused = false;
-    if (Date.now() - downAt < 300) goTo(idx + 1);
-  });
-  storiesEl.addEventListener("pointercancel", () => { paused = false; });
-
-  function finishStories() {
-    if (done) return;
-    done = true;
-    show("cert");
-  }
-
-  /* ---------- ۴. سند و دکمه‌ی فراری ---------- */
-  const noBtn = $("no"), yesBtn = $("yes");
-  let tries = 0, lastFlee = 0;
-
-  function flee(e) {
-    if (e) { e.preventDefault(); e.stopPropagation(); }
-    const now = Date.now();
-    if (now - lastFlee < 250) return;
-    lastFlee = now;
-    tries++;
-    $("no-msg").textContent = NO_MSGS[Math.min(tries, NO_MSGS.length - 1)];
-
-    const s = Math.min(1 + tries * 0.08, 1.35);
-    yesBtn.style.fontSize = (1.15 * s) + "rem";
-
-    if (tries >= NO_LIMIT) {
-      noBtn.style.transform = "scale(0) rotate(180deg)";
-      noBtn.style.opacity = "0";
-      setTimeout(() => noBtn.remove(), 350);
-      $("no-msg").textContent = "دکمه‌ی اعتراض حذف شد 💨 فقط امضا مونده 😌";
-      return;
+  /* ---------- شروع ---------- */
+  $("start").addEventListener("click", async () => {
+    $("intro").classList.add("hide");
+    await sleep(500);
+    $("hud").classList.add("show");
+    $("hud-count").textContent = fa(N) + " تا ستاره پیدا کن";
+    for (let i = 0; i < N; i++) {
+      starEls[(i * 5) % N].classList.add("in");   // ترتیب نامنظم، که شکل قلب لو نره
+      await sleep(120);
     }
+  });
 
-    noBtn.textContent = NO_TEXTS[Math.min(tries, NO_TEXTS.length - 1)];
-    const rect = noBtn.getBoundingClientRect();
-    if (!noBtn.classList.contains("fleeing")) {
-      noBtn.style.left = rect.left + "px";
-      noBtn.style.top = rect.top + "px";
-      noBtn.classList.add("fleeing");
-      document.body.appendChild(noBtn);
-      noBtn.getBoundingClientRect();
-    }
-    noBtn.style.transform = "scale(" + Math.max(1 - tries * 0.1, 0.5) + ")";
-
-    const pad = 14;
-    const maxX = innerWidth - rect.width - pad;
-    const maxY = innerHeight - rect.height - pad;
-    const yes = yesBtn.getBoundingClientRect();
-    let x, y, g = 0;
-    do {
-      x = pad + Math.random() * Math.max(maxX - pad, 1);
-      y = pad + Math.random() * Math.max(maxY - pad, 1);
-      g++;
-    } while (g < 40 && (
-      (x + rect.width > yes.left - 20 && x < yes.right + 20 && y + rect.height > yes.top - 20 && y < yes.bottom + 20) ||
-      Math.hypot(x - rect.left, y - rect.top) < 110
-    ));
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+  /* ---------- پایان: قلب کامل می‌شه ---------- */
+  function placePhoto() {
+    const ph = $("photo");
+    if (!ph || !heart) return;
+    const d = heart.s * 11;
+    ph.style.width = ph.style.height = d + "px";
+    ph.style.left = (heart.cx - d / 2) + "px";
+    ph.style.top = (heart.cy + heart.s - d / 2) + "px";
   }
-  noBtn.addEventListener("mouseenter", flee);
-  noBtn.addEventListener("touchstart", flee, { passive: false });
-  noBtn.addEventListener("pointerdown", flee);
-  noBtn.addEventListener("click", flee);
-  addEventListener("resize", () => {
-    if (!noBtn.isConnected || !noBtn.classList.contains("fleeing")) return;
-    const r = noBtn.getBoundingClientRect();
-    noBtn.style.left = Math.max(12, Math.min(r.left, innerWidth - r.width - 12)) + "px";
-    noBtn.style.top = Math.max(12, Math.min(r.top, innerHeight - r.height - 12)) + "px";
+
+  async function finale() {
+    await sleep(3200);               // فرصت خوندن حرف آخر
+    $("card").classList.remove("show");
+    $("hud-title").textContent = "ببین چی شد... 👀";
+    await sleep(600);
+    // کشیدن خط‌ها
+    const start = performance.now(), dur = 3600;
+    await new Promise(res => {
+      (function step(now) {
+        lineProgress = Math.min((now - start) / dur, 1) * N;
+        if (lineProgress < N) requestAnimationFrame(step); else res();
+      })(performance.now());
+    });
+    // درخشیدن قلب
+    for (let g = 0; g <= 1; g += .04) { heartGlow = g; await sleep(30); }
+    if (navigator.vibrate) navigator.vibrate([50, 40, 50]);
+    $("hud").classList.remove("show");
+    $("photo") && $("photo").classList.add("show");
+    rain(30, ["✨", "⭐", "💖"]);
+    await sleep(900);
+    $("ending").classList.add("show");
+  }
+
+  $("wish-btn").addEventListener("click", async () => {
+    $("wish-btn").style.display = "none";
+    addShooter(true); addShooter(true);
+    await sleep(900);
+    $("wish").innerHTML = WISH;
+    $("wish").classList.add("show");
+    rain(70, ["💖", "💕", "✨", "🌸", "⭐", "🌿"]);
+    document.body.addEventListener("click", () => { addShooter(true); rain(20, ["💖", "✨", "⭐"]); });
   });
 
-  yesBtn.addEventListener("click", async () => {
-    if (noBtn.isConnected) noBtn.remove();
-    $("cert-btns").style.display = "none";
-    $("no-msg").textContent = "";
-    $("herSign").classList.add("show");
-    await sleep(700);
-    $("stamp").classList.add("show");
-    await sleep(380);
-    $("paper").classList.add("shake");
-    if (navigator.vibrate) navigator.vibrate(80);
-    rain(70);
-    await sleep(700);
-    $("final-msg").classList.add("show");
-    $("final-msg").scrollIntoView({ behavior: "smooth", block: "center" });
-    $("cert").addEventListener("click", () => rain(25));
-  });
-
-  /* ---------- بارون قلب ---------- */
-  const RAIN = ["💖", "💕", "🌿", "✨", "🌸", "💗", "🥰", "☕"];
-  function rain(n) {
+  function rain(n, set) {
     for (let i = 0; i < n; i++) {
       setTimeout(() => {
         const d = document.createElement("div");
         d.className = "rain";
-        d.textContent = RAIN[Math.floor(Math.random() * RAIN.length)];
+        d.textContent = set[Math.floor(Math.random() * set.length)];
         d.style.left = Math.random() * 100 + "vw";
-        d.style.fontSize = (16 + Math.random() * 26) + "px";
-        d.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        d.style.fontSize = (14 + Math.random() * 24) + "px";
+        d.style.animationDuration = (3 + Math.random() * 3) + "s";
         document.body.appendChild(d);
-        setTimeout(() => d.remove(), 6000);
-      }, i * 60);
+        setTimeout(() => d.remove(), 6500);
+      }, i * 55);
     }
   }
+
+  addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(draw);
 </script>
 </body>
 </html>
