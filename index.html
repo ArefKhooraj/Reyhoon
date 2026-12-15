@@ -3,349 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#fff1dc">
-<title>صبح بخیر عسلم 🍯</title>
+<meta name="theme-color" content="#1c2230">
+<title>🤍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #5a3418;
-    --honey: #f5a524;
-    --honey-dark: #d9830b;
-    --pink: #ff6f91;
-    --paper: #fffaf1;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
     font-family: "Vazirmatn", Tahoma, sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 85% 8%, rgba(255,214,120,.75) 0, rgba(255,214,120,0) 32%),
-      linear-gradient(180deg, #fff3dc 0%, #ffe6d2 60%, #ffd9df 100%) fixed;
-    overflow-x: hidden;
-    min-height: 100vh; min-height: 100dvh;
-    display: flex; flex-direction: column; align-items: center;
-    padding: calc(1rem + env(safe-area-inset-top)) 1.2rem calc(1rem + env(safe-area-inset-bottom));
-    text-align: center;
+    color: #e6e9f0;
+    background: linear-gradient(180deg, #1c2230 0%, #2a3142 60%, #343a4d 100%) fixed;
+    overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     -webkit-user-select: none; user-select: none;
-    -webkit-touch-callout: none;
   }
-  .sun {
-    position: fixed; top: calc(18px + env(safe-area-inset-top)); right: 18px;
-    font-size: 3rem; animation: spin 20s linear infinite;
-    filter: drop-shadow(0 0 18px rgba(255,190,60,.7));
+  canvas { position: fixed; inset: 0; z-index: 0; }
+  .fog {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.06), transparent 65%);
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
-  main { margin: auto 0; display: flex; flex-direction: column; align-items: center; }
-  header h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); font-weight: 900; line-height: 1.5; }
-  header p { opacity: .8; line-height: 2; margin-top: .3rem; font-size: 1.02rem; }
-
-  /* ---------- شیشه ---------- */
-  .jar-area { position: relative; margin: 1.6rem 0 1rem; }
-  #jar {
-    position: relative;
-    width: 210px; height: 250px;
-    cursor: pointer;
-    border: none; background: none;
-    transition: transform .2s;
-  }
-  #jar:active { transform: scale(.96); }
-  #jar.wiggle { animation: wiggle .45s; }
-  @keyframes wiggle { 20% { transform: rotate(-6deg); } 50% { transform: rotate(5deg); } 80% { transform: rotate(-3deg); } }
-  .lid {
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 150px; height: 34px; border-radius: 10px;
-    background: linear-gradient(180deg, #ffbf47, var(--honey-dark));
-    box-shadow: inset 0 -5px 0 rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.12);
-    z-index: 3;
-  }
-  .lid::after {
-    content: "🎀"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
-    font-size: 1.8rem;
-  }
-  .glass {
-    position: absolute; top: 28px; left: 0; right: 0; bottom: 0;
-    border-radius: 40px 40px 52px 52px;
-    background: linear-gradient(105deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.25) 35%, rgba(255,255,255,.15) 65%, rgba(255,255,255,.55) 100%);
-    border: 3px solid rgba(255,255,255,.95);
-    box-shadow: inset 0 0 25px rgba(255,255,255,.8), 0 18px 35px rgba(140,70,20,.18);
-    overflow: hidden;
-    z-index: 2;
-  }
-  .shine {
-    position: absolute; top: 18px; left: 22px; width: 18px; height: 120px;
-    border-radius: 20px; background: rgba(255,255,255,.75); z-index: 4;
-    pointer-events: none;
-  }
-  .label {
-    position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%) rotate(-3deg);
-    background: var(--paper); border: 2px dashed #e9b98a; border-radius: 10px;
-    padding: .25rem .8rem; font-weight: 900; font-size: .95rem; white-space: nowrap;
-    z-index: 5; box-shadow: 0 3px 8px rgba(0,0,0,.08);
-    pointer-events: none;
-  }
-  .note {
-    position: absolute;
-    width: 44px; height: 34px; border-radius: 7px;
-    display: grid; place-items: center; font-size: .9rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,.12);
-    transition: transform .4s;
-  }
-  .heart-fill {
-    position: absolute; font-size: 1.7rem;
-    animation: drop .6s cubic-bezier(.3,1.5,.5,1) both;
-  }
-  @keyframes drop { from { transform: translateY(-260px); } }
-
-  #counter { font-weight: 700; opacity: .75; min-height: 1.6rem; }
-  #hint { font-size: .85rem; opacity: .55; margin-top: .2rem; animation: blink 1.6s infinite; }
-  @keyframes blink { 50% { opacity: .2; } }
-
-  /* ---------- یادداشت باز شده ---------- */
-  #overlay {
-    position: fixed; inset: 0; z-index: 20;
-    background: rgba(90,52,24,.35);
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  #stage {
+    position: fixed; inset: 0; z-index: 2;
     display: flex; align-items: center; justify-content: center;
-    padding: 1.2rem;
-    opacity: 0; pointer-events: none; transition: opacity .35s;
+    padding: 2rem 1.8rem;
+    text-align: center;
+    cursor: pointer;
   }
-  #overlay.show { opacity: 1; pointer-events: auto; }
-  .paper {
-    width: min(88vw, 380px);
-    background: var(--paper);
-    background-image: repeating-linear-gradient(transparent 0 35px, #f3dcc4 35px 36px);
-    border-radius: 16px;
-    padding: 1.6rem 1.4rem 1.2rem;
-    box-shadow: 0 25px 55px rgba(90,52,24,.35);
-    transform: scale(.3) rotate(-12deg);
-    transition: transform .5s cubic-bezier(.2,1.5,.4,1);
-    position: relative;
+  .line {
+    position: absolute; left: 1.8rem; right: 1.8rem;
+    font-size: clamp(1.25rem, 5.6vw, 1.6rem);
+    font-weight: 300;
+    line-height: 2.1;
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+    transition: opacity 1.4s ease, transform 1.4s ease, filter 1.4s ease;
   }
-  #overlay.show .paper { transform: scale(1) rotate(-1.5deg); }
-  .paper .pin { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 1.8rem; }
-  .paper .n { font-size: .78rem; opacity: .5; }
-  .paper .em { font-size: 3rem; margin: .3rem 0; }
-  .paper .txt { font-size: 1.2rem; font-weight: 700; line-height: 2.1; }
-  .paper .close { font-size: .8rem; opacity: .45; margin-top: 1rem; }
+  .line.in { opacity: 1; transform: none; filter: none; }
+  .line.out { opacity: 0; transform: translateY(-12px); filter: blur(4px); }
+  .line.strong { font-weight: 700; }
 
-  .flyer {
-    position: fixed; z-index: 19; pointer-events: none;
-    width: 44px; height: 34px; border-radius: 7px;
-    display: grid; place-items: center; font-size: .9rem;
+  #ending {
+    position: fixed; inset: 0; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem 1.8rem; gap: 1rem;
+    opacity: 0; pointer-events: none; transition: opacity 2s;
   }
+  #ending.show { opacity: 1; }
+  .heart {
+    font-size: 3.2rem;
+    animation: beat 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,.25));
+  }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } }
+  #ending h2 { font-size: clamp(1.4rem, 6vw, 1.8rem); font-weight: 700; line-height: 2; }
+  #ending p { font-weight: 300; line-height: 2.1; opacity: .8; font-size: 1.05rem; }
 
-  /* ---------- پایان ---------- */
-  #ending { display: none; margin-top: .4rem; }
-  #ending.show { display: block; animation: rise .8s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
-  #ending h2 { font-size: clamp(1.3rem, 6vw, 1.7rem); font-weight: 900; line-height: 1.8; }
-  #ending p { line-height: 2; opacity: .85; margin: .3rem 0 1rem; }
-  .btn {
-    font-family: inherit; font-size: 1.12rem; font-weight: 700;
-    border: none; border-radius: 999px; padding: .85rem 2rem; cursor: pointer;
-    color: #fff; background: linear-gradient(135deg, #ff8fa3, var(--pink));
-    box-shadow: 0 6px 0 #e0507a, 0 12px 25px rgba(224,80,122,.35);
+  #hint {
+    position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); left: 0; right: 0;
+    text-align: center; font-size: .8rem; opacity: .35; z-index: 3;
+    transition: opacity 1s;
   }
-  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #e0507a; }
-  #kiss-msg { font-weight: 900; font-size: 1.2rem; margin-top: 1rem; min-height: 2rem; color: #e0507a; }
-
-  .float-up {
-    position: fixed; bottom: -50px; z-index: 30; pointer-events: none;
-    animation: up linear forwards;
-  }
-  @keyframes up { to { transform: translateY(-115vh) rotate(-20deg); opacity: .2; } }
 </style>
 </head>
 <body>
 
-<div class="sun">☀️</div>
+<canvas id="rain"></canvas>
+<div class="fog"></div>
 
-<main>
-<header>
-  <h1>صبح بخیر عسلم 🍯</h1>
-  <p id="sub">یه شیشه پر از حرفای دلم برات گذاشتم<br>هر بار روش بزن، یکی دربیار 💌</p>
-</header>
-
-<div class="jar-area">
-  <button id="jar" aria-label="شیشه‌ی یادداشت‌ها">
-    <div class="lid"></div>
-    <div class="glass" id="glass"></div>
-    <div class="shine"></div>
-    <div class="label">صبحونه‌ی عشق 💛</div>
-  </button>
-</div>
-
-<div id="counter"></div>
-<div id="hint">روی شیشه بزن 👆</div>
+<div id="stage"></div>
 
 <div id="ending">
-  <h2>این شیشه هیچ‌وقت خالی نمی‌مونه 💖</h2>
-  <p>چون دوست داشتن من تمومی نداره<br>هر روز دوباره پرش می‌کنم</p>
-  <button class="btn" id="kiss">یه بوس صبحگاهی بفرست 😘</button>
-  <div id="kiss-msg"></div>
+  <div class="heart">🤍</div>
+  <h2>ناراحتم... ولی هنوزم دوستت دارم</h2>
+  <p>هر وقت خواستی حرف بزنیم،<br>من همین‌جام</p>
 </div>
-</main>
 
-<div id="overlay">
-  <div class="paper">
-    <div class="pin">📌</div>
-    <div class="n" id="p-n"></div>
-    <div class="em" id="p-em"></div>
-    <div class="txt" id="p-txt"></div>
-    <div class="close">برای بستن بزن</div>
-  </div>
-</div>
+<div id="hint">برای ادامه، صفحه رو لمس کن</div>
 
 <script>
   /* =========================================
-     ✏️ یادداشت‌های داخل شیشه — هر جور خواستی عوضشون کن
+     ✏️ متن پیام — هر خط جدا نشون داده می‌شه
+     strong: true یعنی پررنگ‌تر
      ========================================= */
-  const NOTES = [
-    { e: "☀️", t: "صبح بخیر قشنگم<br>امیدوارم چشمات که باز شد، اولین فکرت من بوده باشم 😌" },
-    { e: "🙏", t: "هر صبح که بیدار می‌شم، اولین چیزی که خدا رو براش شکر می‌کنم تویی" },
-    { e: "☕", t: "قهوه‌ی صبحم بدون فکر تو تلخه<br>تو شیرینیه همه‌ی روزامی" },
-    { e: "😍", t: "چشمات...<br>هر بار نگاشون می‌کنم، یادم می‌ره چی می‌خواستم بگم" },
-    { e: "🌤️", t: "لبخندت از آفتاب صبح هم گرم‌تره" },
-    { e: "✨", t: "خدا وقتی تو رو آفرید،<br>حتماً خیلی سر حوصله بوده 😌" },
-    { e: "🌸", t: "تو دلیل قشنگ هر روز منی" },
-    { e: "💫", t: "موهات، لبخندت، نگاهت، صدات...<br>همه‌چیزت بی‌نقصه" },
-    { e: "💛", t: "اگه بدونی چقدر دوستت دارم،<br>دیگه هیچ‌وقت بهش شک نمی‌کنی" },
-    { e: "🥹", t: "حتی صبح با چشمای پف‌کرده و موهای بهم‌ریخته،<br>خوشگل‌ترین آدم دنیایی" },
-    { e: "🏡", t: "کنار تو بودن، قشنگ‌ترین جای دنیاست" },
-    { e: "🌹", t: "گل‌ها هم وقتی تو رو می‌بینن،<br>حسودیشون می‌شه" },
-    { e: "🥰", t: "هر چی بیشتر می‌شناسمت،<br>بیشتر عاشقت می‌شم" },
-    { e: "🌷", t: "هر جا که میری،<br>همه‌ی قشنگیا جلوت کم میارن" },
-    { e: "🌿", t: "تو آرامش منی،<br>وسط همه‌ی شلوغیای دنیا" },
-    { e: "💖", t: "تو فقط خوشگل نیستی،<br>دلت هم قشنگه... و همین تو رو بی‌نظیر می‌کنه" },
-    { e: "⏳", t: "یه عمر هم کنارت باشم، باز برام کمه" },
-    { e: "🍀", t: "خوش به حال من که<br>خوشگل‌ترین دختر دنیا مال منه" },
-    { e: "❤️", t: "امروزت به قشنگی خودت باشه،<br>عشق جانم" }
+  const LINES = [
+    { t: "نمی‌دونم این پیامو می‌بینی یا نه..." },
+    { t: "ولی گفتم بنویسمش،<br>شاید یه وقتی خوندیش" },
+    { t: "امروز دلم گرفته ریحون" },
+    { t: "ازت ناراحتم", strong: true },
+    { t: "نمی‌خوام حرف بدی بزنم،<br>نمی‌خوام دعوا کنیم" },
+    { t: "فقط می‌خوام بدونی<br>که دلم شکست", strong: true },
+    { t: "شاید برای تو چیز کوچیکی بود...<br>ولی برای من نبود" },
+    { t: "چون هر چیزی که به تو مربوط می‌شه،<br>برام بزرگه" },
+    { t: "دلم پیش توئه،<br>برای همینه که اینقدر زود می‌شکنه" }
   ];
-  const COLORS = ["#ffd1dc", "#ffe7a3", "#c9f2d6", "#cde7ff", "#ffd6b0", "#e5d4ff"];
 
   const $ = (id) => document.getElementById(id);
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-  const fa = (n) => n.toLocaleString("fa-IR");
-  const N = NOTES.length;
 
-  /* ---------- پر کردن شیشه با یادداشت‌ها ---------- */
-  const glass = $("glass");
-  const noteEls = [];
-  for (let i = 0; i < N; i++) {
-    const d = document.createElement("div");
-    d.className = "note";
-    d.style.background = COLORS[i % COLORS.length];
-    d.textContent = ["💌", "💗", "✨", "💛"][i % 4];
-    const row = Math.floor(i / 4), col = i % 4;
-    d.style.left = (12 + col * 44 + (row % 2) * 10 + Math.random() * 6) + "px";
-    d.style.bottom = (10 + row * 30 + Math.random() * 6) + "px";
-    d.style.transform = "rotate(" + (Math.random() * 50 - 25) + "deg)";
-    glass.appendChild(d);
-    noteEls.push(d);
+  /* ---------- بارون ---------- */
+  const cv = $("rain"), ctx = cv.getContext("2d");
+  let W, H, drops = [];
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drops = Array.from({ length: Math.round(W * H / 6000) }, newDrop);
   }
-
-  let taken = 0, reading = false;
-  function updateCounter() {
-    $("counter").textContent = taken < N ? fa(N - taken) + " تا یادداشت مونده 💌" : "";
+  function newDrop() {
+    return { x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 18, v: 4 + Math.random() * 5, a: .08 + Math.random() * .22 };
   }
-  updateCounter();
-
-  /* ---------- برداشتن یادداشت ---------- */
-  $("jar").addEventListener("click", async () => {
-    if (reading || taken >= N) return;
-    reading = true;
-    $("hint").style.display = "none";
-    const jar = $("jar");
-    jar.classList.remove("wiggle"); void jar.offsetWidth; jar.classList.add("wiggle");
-    if (navigator.vibrate) navigator.vibrate(15);
-
-    const el = noteEls[N - 1 - taken];   // اول از بالایی‌ها
-    const r = el.getBoundingClientRect();
-    const fly = document.createElement("div");
-    fly.className = "flyer";
-    fly.style.background = el.style.background;
-    fly.textContent = el.textContent;
-    fly.style.left = r.left + "px"; fly.style.top = r.top + "px";
-    document.body.appendChild(fly);
-    el.style.visibility = "hidden";
-
-    const jr = jar.getBoundingClientRect();
-    const midX = innerWidth / 2 - 22, midY = innerHeight / 2 - 17;
-    await fly.animate([
-      { transform: "translate(0,0) rotate(0)" },
-      { transform: `translate(${jr.left + jr.width / 2 - 22 - r.left}px, ${jr.top - 60 - r.top}px) rotate(200deg) scale(1.2)` },
-      { transform: `translate(${midX - r.left}px, ${midY - r.top}px) rotate(360deg) scale(2.2)` }
-    ], { duration: 750, easing: "cubic-bezier(.3,.7,.4,1)", fill: "forwards" }).finished;
-    fly.remove();
-
-    const note = NOTES[taken];
-    taken++;
-    $("p-n").textContent = "یادداشت " + fa(taken) + " از " + fa(N);
-    $("p-em").textContent = note.e;
-    $("p-txt").innerHTML = note.t;
-    $("overlay").classList.add("show");
-    updateCounter();
-  });
-
-  $("overlay").addEventListener("click", async () => {
-    $("overlay").classList.remove("show");
-    await sleep(350);
-    reading = false;
-    if (taken >= N) refill();
-  });
-
-  /* ---------- پایان: شیشه دوباره پر می‌شه ---------- */
-  async function refill() {
-    reading = true;
-    $("sub").innerHTML = "عه... تموم شد؟ 🥺<br>صبر کن...";
-    await sleep(1300);
-    const hearts = ["💖", "💗", "💕", "❤️", "💛"];
-    for (let i = 0; i < 26; i++) {
-      const h = document.createElement("div");
-      h.className = "heart-fill";
-      h.textContent = hearts[i % hearts.length];
-      h.style.left = (8 + Math.random() * 160) + "px";
-      h.style.bottom = (6 + Math.floor(i / 5) * 30 + Math.random() * 8) + "px";
-      glass.appendChild(h);
-      if (i % 3 === 0 && navigator.vibrate) navigator.vibrate(8);
-      await sleep(90);
+  function drawRain() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1; ctx.lineCap = "round";
+    for (const d of drops) {
+      ctx.strokeStyle = "rgba(200,215,240," + d.a + ")";
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 1.5, d.y + d.l); ctx.stroke();
+      d.y += d.v; d.x -= .25;
+      if (d.y > H) { d.y = -d.l; d.x = Math.random() * W; }
     }
-    $("sub").innerHTML = "دوباره پر شد! 😌";
-    await sleep(600);
+    requestAnimationFrame(drawRain);
+  }
+  addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(drawRain);
+
+  /* ---------- نمایش خط‌به‌خط ---------- */
+  const stage = $("stage");
+  let idx = -1, current = null, timer = null, finished = false;
+
+  function showLine(i) {
+    clearTimeout(timer);
+    if (current) {
+      const old = current;
+      old.classList.add("out");
+      setTimeout(() => old.remove(), 1500);
+    }
+    if (i >= LINES.length) { finish(); return; }
+    idx = i;
+    const el = document.createElement("div");
+    el.className = "line" + (LINES[i].strong ? " strong" : "");
+    el.innerHTML = LINES[i].t;
+    stage.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+    current = el;
+    const len = LINES[i].t.length;
+    timer = setTimeout(() => showLine(idx + 1), Math.min(3200 + len * 55, 6500));
+  }
+
+  async function finish() {
+    if (finished) return;
+    finished = true;
+    $("hint").style.opacity = 0;
+    await sleep(1600);
+    stage.style.display = "none";
     $("ending").classList.add("show");
-    $("kiss").scrollIntoView({ behavior: "smooth", block: "center" });
-    floatUp(30, ["💖", "✨", "🌸", "💛"]);
   }
 
-  /* ---------- بوس صبحگاهی ---------- */
-  let kisses = 0;
-  $("kiss").addEventListener("click", () => {
-    kisses++;
-    floatUp(25, ["💋", "😘", "💖", "💕"]);
-    if (navigator.vibrate) navigator.vibrate(30);
-    const msgs = ["رسید!! 😍", "یکی دیگه هم رسید 🥰", "دارم ذوب می‌شم 🫠", "بوس‌هات بی‌نهایته؟ 😳", "منم بوست می‌کنم، هزار تا 😘"];
-    $("kiss-msg").textContent = msgs[Math.min(kisses - 1, msgs.length - 1)];
-  });
+  stage.addEventListener("click", () => { if (!finished) showLine(idx + 1); });
 
-  function floatUp(n, set) {
-    for (let i = 0; i < n; i++) {
-      setTimeout(() => {
-        const d = document.createElement("div");
-        d.className = "float-up";
-        d.textContent = set[Math.floor(Math.random() * set.length)];
-        d.style.left = Math.random() * 100 + "vw";
-        d.style.fontSize = (18 + Math.random() * 24) + "px";
-        d.style.animationDuration = (3 + Math.random() * 3) + "s";
-        document.body.appendChild(d);
-        setTimeout(() => d.remove(), 6500);
-      }, i * 60);
-    }
-  }
+  setTimeout(() => showLine(0), 1200);
 </script>
 </body>
 </html>
