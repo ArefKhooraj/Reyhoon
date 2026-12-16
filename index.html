@@ -3,140 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1c2230">
+<meta name="theme-color" content="#2a1b3d">
 <title>🤍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
     font-family: "Vazirmatn", Tahoma, sans-serif;
-    color: #e6e9f0;
-    background: linear-gradient(180deg, #1c2230 0%, #2a3142 60%, #343a4d 100%) fixed;
+    color: #fbeff4;
+    background: linear-gradient(170deg, #2a1b3d 0%, #44254f 45%, #7a3a5c 80%, #a8506a 100%) fixed;
     overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     -webkit-user-select: none; user-select: none;
   }
-  canvas { position: fixed; inset: 0; z-index: 0; }
-  .fog {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.06), transparent 65%);
+  .dust {
+    position: fixed; width: 3px; height: 3px; border-radius: 50%;
+    background: #ffd9e6; opacity: 0; pointer-events: none;
+    animation: dust linear infinite;
+  }
+  @keyframes dust {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: .6; }
+    100% { transform: translateY(-40vh); opacity: 0; }
   }
 
+  /* ---------- نیمه‌های قلب ---------- */
+  #hearts {
+    position: fixed; left: 0; right: 0; top: 18%;
+    height: 150px; z-index: 2; pointer-events: none;
+  }
+  .half {
+    position: absolute; top: 0; left: 50%;
+    width: 150px; height: 135px; margin-left: -75px;
+    transition: transform 1.6s cubic-bezier(.3,.8,.3,1), filter 1s;
+    filter: drop-shadow(0 0 14px rgba(255,120,160,.35));
+  }
+  .half.left  { animation: bobL 4s ease-in-out infinite; }
+  .half.right { animation: bobR 4.6s ease-in-out infinite; }
+  .half svg { width: 100%; height: 100%; overflow: visible; }
+  @keyframes bobL { 50% { margin-top: -8px; } }
+  @keyframes bobR { 50% { margin-top: 8px; } }
+  #hearts.joined .half { animation: none; margin-top: 0; filter: drop-shadow(0 0 30px rgba(255,120,160,.9)); }
+  #hearts.joined { animation: beat 1.4s ease-in-out .9s infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.07); } }
+  .ring {
+    position: fixed; z-index: 1; pointer-events: none;
+    left: 50%; top: calc(18% + 60px);
+    width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+    border: 2px solid rgba(255,190,210,.9);
+    animation: ring 1.4s ease-out forwards;
+  }
+  @keyframes ring { to { transform: scale(22); opacity: 0; } }
+
+  /* ---------- متن ---------- */
   #stage {
-    position: fixed; inset: 0; z-index: 2;
-    display: flex; align-items: center; justify-content: center;
-    padding: 2rem 1.8rem;
+    position: fixed; left: 0; right: 0; top: calc(18% + 170px); bottom: 0;
+    z-index: 3; cursor: pointer;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 1.5rem 1.8rem;
     text-align: center;
-    cursor: pointer;
   }
   .line {
-    position: absolute; left: 1.8rem; right: 1.8rem;
+    position: absolute; left: 1.8rem; right: 1.8rem; top: 1.5rem;
     font-size: clamp(1.25rem, 5.6vw, 1.6rem);
-    font-weight: 300;
-    line-height: 2.1;
-    opacity: 0;
-    transform: translateY(12px);
-    filter: blur(4px);
-    transition: opacity 1.4s ease, transform 1.4s ease, filter 1.4s ease;
+    font-weight: 400; line-height: 2.1;
+    opacity: 0; transform: translateY(14px); filter: blur(4px);
+    transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease;
   }
   .line.in { opacity: 1; transform: none; filter: none; }
-  .line.out { opacity: 0; transform: translateY(-12px); filter: blur(4px); }
-  .line.strong { font-weight: 700; }
-
-  #ending {
-    position: fixed; inset: 0; z-index: 3;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 2rem 1.8rem; gap: 1rem;
-    opacity: 0; pointer-events: none; transition: opacity 2s;
-  }
-  #ending.show { opacity: 1; }
-  .heart {
-    font-size: 3.2rem;
-    animation: beat 2.2s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgba(255,255,255,.25));
-  }
-  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } }
-  #ending h2 { font-size: clamp(1.4rem, 6vw, 1.8rem); font-weight: 700; line-height: 2; }
-  #ending p { font-weight: 300; line-height: 2.1; opacity: .8; font-size: 1.05rem; }
+  .line.out { opacity: 0; transform: translateY(-14px); filter: blur(4px); }
+  .line.strong { font-weight: 900; }
 
   #hint {
     position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); left: 0; right: 0;
-    text-align: center; font-size: .8rem; opacity: .35; z-index: 3;
+    text-align: center; font-size: .8rem; opacity: .4; z-index: 4;
     transition: opacity 1s;
   }
+
+  #come {
+    position: fixed; left: 50%; bottom: calc(60px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    z-index: 5;
+    font-family: inherit; font-size: 1.15rem; font-weight: 700;
+    border: 1px solid rgba(255,220,232,.6); border-radius: 999px;
+    padding: .9rem 2.2rem; cursor: pointer;
+    color: #4a1f36;
+    background: linear-gradient(135deg, #fff, #ffd3e2);
+    box-shadow: 0 0 30px rgba(255,170,200,.5);
+    opacity: 0; pointer-events: none;
+    transition: opacity 1s, transform 1s;
+    animation: glow 2s ease-in-out infinite;
+  }
+  #come.show { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+  @keyframes glow { 50% { box-shadow: 0 0 50px rgba(255,170,200,.9); } }
+
+  #ending {
+    position: fixed; left: 0; right: 0; top: calc(18% + 180px);
+    z-index: 4; text-align: center; padding: 0 1.8rem;
+    opacity: 0; transition: opacity 1.6s;
+    pointer-events: none;
+  }
+  #ending.show { opacity: 1; }
+  #ending h2 { font-size: clamp(1.5rem, 6.5vw, 2rem); font-weight: 900; line-height: 1.9; }
+  #ending p { font-weight: 300; line-height: 2.1; opacity: .85; margin-top: .4rem; font-size: 1.1rem; }
+
+  .petal {
+    position: fixed; top: -40px; z-index: 6; pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall { to { transform: translateY(112vh) rotate(300deg); } }
 </style>
 </head>
 <body>
 
-<canvas id="rain"></canvas>
-<div class="fog"></div>
-
-<div id="stage"></div>
-
-<div id="ending">
-  <div class="heart">🤍</div>
-  <h2>مراقب خودت باش</h2>
-  <p>دوستت دارم</p>
+<div id="hearts">
+  <div class="half left" id="hl">
+    <svg viewBox="0 0 100 90">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb3c9"/><stop offset="1" stop-color="#ff5c8a"/>
+        </linearGradient>
+        <clipPath id="cl"><polygon points="0,0 52,0 46,22 54,40 45,58 52,90 0,90"/></clipPath>
+        <clipPath id="cr"><polygon points="52,0 100,0 100,90 52,90 45,58 54,40 46,22"/></clipPath>
+      </defs>
+      <path clip-path="url(#cl)" fill="url(#g)" d="M50 86 C 22 66, 2 48, 2 27 A 24 24 0 0 1 50 18 A 24 24 0 0 1 98 27 C 98 48, 78 66, 50 86 Z"/>
+    </svg>
+  </div>
+  <div class="half right" id="hr">
+    <svg viewBox="0 0 100 90">
+      <path clip-path="url(#cr)" fill="url(#g)" d="M50 86 C 22 66, 2 48, 2 27 A 24 24 0 0 1 50 18 A 24 24 0 0 1 98 27 C 98 48, 78 66, 50 86 Z"/>
+    </svg>
+  </div>
 </div>
 
+<div id="stage"></div>
 <div id="hint">برای ادامه، صفحه رو لمس کن</div>
+
+<button id="come">بیا نزدیک‌تر 🤍</button>
+
+<div id="ending">
+  <h2>دلم برات تنگ شده</h2>
+  <p>خیلی زیاد...<br>دوستت دارم ریحون ❤️</p>
+</div>
 
 <script>
   /* =========================================
      ✏️ متن پیام — هر خط جدا نشون داده می‌شه
-     strong: true یعنی پررنگ‌تر
      ========================================= */
   const LINES = [
-    { t: "نمی‌دونم این پیامو می‌بینی یا نه..." },
-    { t: "امروز حرف زیادی ندارم" },
-    { t: "فقط خواستم بدونی<br>که به فکرت بودم" }
+    { t: "ریحون..." },
+    { t: "چند روزه صدات<br>تو روزام کم شده" },
+    { t: "و راستشو بخوای،<br>اصلاً بهش عادت نمی‌کنم" },
+    { t: "خسته‌م از این فاصله", strong: true },
+    { t: "از اینکه دلم برات تنگه<br>ولی بینمون سکوته" },
+    { t: "من و تو برای قهر بودن ساخته نشدیم" },
+    { t: "جای ما کنار همدیگه‌ست", strong: true },
+    { t: "هیچ دلخوری‌ای اونقدر بزرگ نیست<br>که از دوست داشتنم بزرگ‌تر باشه" },
+    { t: "دوستت دارم،<br>همون‌قدر که روز اول...<br>نه، خیلی بیشتر" },
+    { t: "بیا این فاصله رو تموم کنیم", strong: true }
   ];
 
   const $ = (id) => document.getElementById(id);
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-  /* ---------- بارون ---------- */
-  const cv = $("rain"), ctx = cv.getContext("2d");
-  let W, H, drops = [];
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cv.style.width = W + "px"; cv.style.height = H + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drops = Array.from({ length: Math.round(W * H / 6000) }, newDrop);
+  /* ---------- ذرات معلق ---------- */
+  for (let i = 0; i < 30; i++) {
+    const d = document.createElement("div");
+    d.className = "dust";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.top = 40 + Math.random() * 60 + "vh";
+    d.style.animationDuration = (6 + Math.random() * 8) + "s";
+    d.style.animationDelay = (-Math.random() * 10) + "s";
+    document.body.appendChild(d);
   }
-  function newDrop() {
-    return { x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 18, v: 4 + Math.random() * 5, a: .08 + Math.random() * .22 };
-  }
-  function drawRain() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1; ctx.lineCap = "round";
-    for (const d of drops) {
-      ctx.strokeStyle = "rgba(200,215,240," + d.a + ")";
-      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 1.5, d.y + d.l); ctx.stroke();
-      d.y += d.v; d.x -= .25;
-      if (d.y > H) { d.y = -d.l; d.x = Math.random() * W; }
-    }
-    requestAnimationFrame(drawRain);
-  }
-  addEventListener("resize", resize);
-  resize();
-  requestAnimationFrame(drawRain);
 
-  /* ---------- نمایش خط‌به‌خط ---------- */
+  /* ---------- فاصله‌ی دو نیمه ---------- */
+  const MAX_GAP = () => Math.min(innerWidth * 0.32, 150);
+  function setGap(frac) {
+    // frac = 1: خیلی دور · frac = 0: کاملاً چسبیده
+    const g = MAX_GAP() * frac;
+    $("hl").style.transform = `translateX(${-g}px) rotate(${-14 * frac}deg)`;
+    $("hr").style.transform = `translateX(${g}px) rotate(${14 * frac}deg)`;
+  }
+  setGap(1);
+
+  /* ---------- خط‌به‌خط ---------- */
   const stage = $("stage");
-  let idx = -1, current = null, timer = null, finished = false;
+  let idx = -1, current = null, timer = null, done = false;
 
   function showLine(i) {
     clearTimeout(timer);
     if (current) {
       const old = current;
       old.classList.add("out");
-      setTimeout(() => old.remove(), 1500);
+      setTimeout(() => old.remove(), 1300);
     }
     if (i >= LINES.length) { finish(); return; }
     idx = i;
@@ -146,21 +209,62 @@
     stage.appendChild(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
     current = el;
-    const len = LINES[i].t.length;
-    timer = setTimeout(() => showLine(idx + 1), Math.min(3200 + len * 55, 6500));
+    // با هر جمله، دو نیمه یه کم به هم نزدیک‌تر می‌شن (ولی نه کامل)
+    setGap(1 - (i + 1) / LINES.length * 0.7);
+    const isLast = i === LINES.length - 1;
+    if (isLast) {
+      $("hint").style.opacity = 0;
+      setTimeout(() => $("come").classList.add("show"), 1500);
+    } else {
+      timer = setTimeout(() => showLine(idx + 1), Math.min(3000 + LINES[i].t.length * 50, 6000));
+    }
   }
 
-  async function finish() {
-    if (finished) return;
-    finished = true;
-    $("hint").style.opacity = 0;
-    await sleep(1600);
-    stage.style.display = "none";
+  stage.addEventListener("click", () => {
+    if (!done && idx < LINES.length - 1) showLine(idx + 1);
+  });
+
+  function finish() {}
+
+  /* ---------- به هم رسیدن ---------- */
+  $("come").addEventListener("click", async () => {
+    if (done) return;
+    done = true;
+    $("come").classList.remove("show");
+    if (current) current.classList.add("out");
+    setGap(0);
+    await sleep(1500);
+    $("hearts").classList.add("joined");
+    for (let i = 0; i < 3; i++) setTimeout(() => {
+      const r = document.createElement("div");
+      r.className = "ring";
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 1500);
+    }, i * 300);
+    if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+    petals(60);
+    await sleep(700);
     $("ending").classList.add("show");
+    document.body.addEventListener("click", () => petals(18));
+  });
+
+  function petals(n) {
+    const set = ["🌸", "🤍", "❤️", "✨", "💗"];
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = set[Math.floor(Math.random() * set.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = (14 + Math.random() * 20) + "px";
+        p.style.animationDuration = (3.5 + Math.random() * 3) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 7000);
+      }, i * 70);
+    }
   }
 
-  stage.addEventListener("click", () => { if (!finished) showLine(idx + 1); });
-
+  addEventListener("resize", () => { if (!done) setGap(idx < 0 ? 1 : 1 - (idx + 1) / LINES.length * 0.7); });
   setTimeout(() => showLine(0), 1200);
 </script>
 </body>
