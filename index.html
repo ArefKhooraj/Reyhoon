@@ -2,53 +2,105 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1f1a24">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🤍</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
   body {
-    font-family: "Vazirmatn", Tahoma, sans-serif;
-    color: #f1e9ee;
-    background: radial-gradient(ellipse at 50% 40%, #3a2c3d 0%, #1f1a24 70%) fixed;
-    display: flex; align-items: center; justify-content: center;
-    padding: 2rem 1.8rem;
+    font-family: 'Vazirmatn', sans-serif;
+    background: #0f0d12;
+    color: #e9e4ec;
+    min-height: 100vh;
+    line-height: 2.1;
+    padding: 56px 22px 80px;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  .intro {
     text-align: center;
-    -webkit-user-select: none; user-select: none;
-  }
-  main { max-width: 420px; }
-  p {
-    font-size: clamp(1.2rem, 5.4vw, 1.5rem);
+    color: #b9aec0;
     font-weight: 300;
-    line-height: 2.2;
+    font-size: 16px;
+    margin-bottom: 44px;
     opacity: 0;
-    transform: translateY(10px);
-    filter: blur(3px);
-    animation: appear 2s ease forwards;
+    animation: fade 1.6s ease forwards .3s;
   }
-  p + p { margin-top: 1.4rem; }
-  p:nth-of-type(1) { animation-delay: .8s; }
-  p:nth-of-type(2) { animation-delay: 3.6s; }
-  p:nth-of-type(3) { animation-delay: 6.6s; font-weight: 400; }
+  .letter {
+    background: #17141c;
+    border: 1px solid #2a2431;
+    border-radius: 18px;
+    padding: 26px 24px 22px;
+    margin-bottom: 26px;
+    opacity: 0;
+    animation: fade 1.6s ease forwards;
+  }
+  .date {
+    font-size: 13px;
+    color: #8d8196;
+    margin-bottom: 14px;
+  }
+  .letter p { font-size: 17px; font-weight: 300; margin-bottom: 12px; }
+  .letter p:last-child { margin-bottom: 0; }
   .heart {
-    margin-top: 2.2rem; font-size: 2rem;
-    opacity: 0; animation: appear 2s ease 9s forwards, beat 2.4s ease-in-out 11s infinite;
+    text-align: center;
+    font-size: 30px;
+    margin-top: 30px;
+    opacity: 0;
+    animation: fade 2s ease forwards, beat 2.4s ease-in-out infinite 2s;
   }
-  @keyframes appear { to { opacity: 1; transform: none; filter: none; } }
-  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } }
+  .always {
+    text-align: center;
+    color: #b9aec0;
+    font-size: 15px;
+    font-weight: 300;
+    margin-top: 6px;
+    opacity: 0;
+    animation: fade 2s ease forwards 2.5s;
+  }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 </style>
 </head>
 <body>
-<main>
-  <p>ما همیشه سر چیزای کوچیک دعوامون شد...</p>
-  <p>ولی هیچ‌وقت چیزی که بینمون بود<br>کوچیک نبود.</p>
-  <p>نمی‌خوام چیزی ازت بخوام،<br>فقط بدون هر چی بشه،<br>من همیشه عاشقتم</p>
+<div class="wrap">
+  <div class="intro">
+    نمی‌دونم این صفحه رو دیگه می‌بینی یا نه...<br>
+    ولی من هر روز اینجا برات می‌نویسم.
+  </div>
+
+  <div id="letters"></div>
+
   <div class="heart">🤍</div>
-</main>
+  <div class="always">هر چی بشه، من همیشه عاشقتم</div>
+</div>
+
+<script>
+  // هر روز یه نامه‌ی جدید به اول این لیست اضافه می‌شه
+  const letters = [
+    {
+      date: "۳۰ آذر · شب یلدا",
+      lines: [
+        "ریحونم،",
+        "امروز نمی‌خوام از سختی‌ها بگم.",
+        "می‌خوام بگم که تو قشنگ‌ترین اتفاق زندگیم بودی.",
+        "خنده‌هات، صدات، اون نگاهت که همه‌ی خستگی‌هامو می‌برد...<br>هیچ‌وقت از یادم نمی‌ره.",
+        "تو به من یاد دادی دوست داشتن واقعی چه شکلیه.",
+        "هر جا که هستی، امیدوارم دلت آروم باشه<br>و لبت همیشه بخنده.",
+        "یلدات مبارک ریحونم 🍉<br>امیدوارم امشب، بلندترین شب سال،<br>دلت گرم باشه و کنار آدمایی باشی که دوستت دارن."
+      ]
+    }
+  ];
+
+  const box = document.getElementById('letters');
+  letters.forEach((l, i) => {
+    const d = document.createElement('div');
+    d.className = 'letter';
+    d.style.animationDelay = (1.2 + i * 0.4) + 's';
+    d.innerHTML = '<div class="date">' + l.date + '</div>' +
+      l.lines.map(t => '<p>' + t + '</p>').join('');
+    box.appendChild(d);
+  });
+</script>
 <script data-goatcounter="https://aref80.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
