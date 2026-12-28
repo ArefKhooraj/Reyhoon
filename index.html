@@ -3,188 +3,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>یه بلیت برای ریحون 🎬</title>
+<title>قلبم دست تو ❤️</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
     font-family: 'Vazirmatn', sans-serif;
-    background: #14060b; color: #fff;
+    background: #0b1230; color: #fff;
     line-height: 1.9; overflow: hidden;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
-    user-select: none; -webkit-user-select: none;
   }
-  button { font: 700 18px 'Vazirmatn', sans-serif; border: 0; border-radius: 99px; padding: 14px 30px; cursor: pointer; touch-action: manipulation; background: #ffcf5c; color: #4a0d1f; }
-  button:active { transform: scale(.96); }
-  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; visibility: hidden; opacity: 0; transition: opacity .8s, visibility .8s; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; visibility: hidden; opacity: 0; transition: opacity .9s, visibility .9s; }
   .screen.on { visibility: visible; opacity: 1; }
+  button.go { font: 700 18px 'Vazirmatn', sans-serif; color: #0b1230; background: #ffd9a0; border: 0; border-radius: 99px; padding: 14px 32px; cursor: pointer; touch-action: manipulation; }
+  button.go:active { transform: scale(.96); }
 
-  /* curtains */
-  .curtain { position: fixed; top: 0; bottom: 0; width: 51%; z-index: 5; background: repeating-linear-gradient(90deg, #7d0f2b 0 14px, #a3173a 14px 30px, #8c1231 30px 44px); transition: transform 2.2s cubic-bezier(.6,0,.2,1); }
-  .curtain.r { right: 0; } .curtain.l { left: 0; }
-  .open .curtain.r { transform: translateX(102%); }
-  .open .curtain.l { transform: translateX(-102%); }
+  #intro h1 { font-size: 32px; font-weight: 900; line-height: 1.6; }
+  #intro p { font-size: 19px; margin: 12px 0 28px; color: #d5dbf5; }
 
-  /* ticket */
-  #ticket { z-index: 10; overflow-y: auto; justify-content: safe center; }
-  .tk { width: 100%; max-width: 330px; background: #fff4dc; color: #4a0d1f; border-radius: 20px; padding: 26px 24px 0; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
-  .tk .top { font-size: 15px; font-weight: 500; }
-  .tk h1 { font-size: 36px; font-weight: 900; line-height: 1.5; color: #b3123f; }
-  .tk dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; text-align: right; font-size: 16px; margin: 16px 0 20px; }
-  .tk dd { font-weight: 700; }
-  .tk .cut { border-top: 3px dashed #d9b98a; margin: 0 -24px; padding: 20px 24px 24px; }
-  .tk button { background: #b3123f; color: #fff; width: 100%; }
+  #msg { min-height: 124px; max-width: 400px; display: flex; align-items: center; font-size: 25px; font-weight: 700; line-height: 1.8; transition: opacity .35s; }
+  #hold { position: relative; width: 270px; height: 270px; margin: 14px 0; background: none; border: 0; cursor: pointer; touch-action: none; outline-offset: 4px; border-radius: 50%; }
+  #hold svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #heart { transform-box: fill-box; transform-origin: center; }
+  #ring { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .wave { position: absolute; inset: 40px; border: 3px solid #ff5277; border-radius: 50%; pointer-events: none; }
+  #hint { min-height: 36px; font-size: 18px; color: #d5dbf5; }
 
-  /* scenes */
-  #film { cursor: pointer; transition: opacity .8s, visibility .8s, background-color 1.2s; }
-  #film::before, #film::after { content: ''; position: absolute; left: 0; right: 0; height: 9vh; background: #000; }
-  #film::before { top: 0; } #film::after { bottom: 0; }
-  #scene { max-width: 460px; transition: opacity .45s, transform .45s; }
-  #scene.out { opacity: 0; transform: scale(.96); }
-  #scene .pic { font-size: 92px; line-height: 1.3; margin-bottom: 14px; }
-  #scene .txt { font-size: 25px; font-weight: 700; white-space: pre-line; }
-  #film.bw { filter: grayscale(1); }
-  #hint { position: absolute; bottom: 11vh; font-size: 15px; animation: blink 1.8s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .35; } }
-
-  /* credits */
-  #credits { background: #000; overflow: hidden; cursor: pointer; }
-  #roll { position: absolute; top: 100%; width: 100%; padding: 0 24px; }
-  #credits.on #roll { animation: roll 21s linear forwards; }
-  @keyframes roll { to { transform: translateY(calc(-100% - 100vh)); } }
-  #roll div { margin-bottom: 34px; font-size: 16px; color: #d9c3ca; }
-  #roll b { display: block; font-size: 25px; font-weight: 900; color: #fff; }
-
-  /* ending */
-  #end { background: #b3123f; }
-  #end p { font-size: 21px; font-weight: 500; }
-  #end h2 { font-size: 42px; font-weight: 900; line-height: 1.5; margin: 12px 0 24px; }
-  .heart { font-size: 84px; line-height: 1.3; animation: beat 1.2s ease-in-out infinite; }
-  @keyframes beat { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.15); } }
-
-  .fly { position: fixed; bottom: -50px; z-index: 20; pointer-events: none; animation: fly linear forwards; }
-  @keyframes fly { to { transform: translate(var(--x), -115vh) rotate(var(--r)); opacity: .2; } }
-  @media (prefers-reduced-motion: reduce) { .heart, #hint { animation: none; } .curtain { transition: none; } }
+  #end { justify-content: flex-start; padding-top: 52vh; pointer-events: none; }
+  #end p { font-size: 20px; font-weight: 500; }
+  #end h2 { font-size: 32px; font-weight: 900; color: #ff8aa3; margin: 6px 0 14px; }
+  #end button { pointer-events: auto; }
 </style>
 </head>
 <body>
-<section class="screen" id="film" role="button" tabindex="0">
-  <div id="scene" class="out"><div class="pic" aria-hidden="true"></div><div class="txt" aria-live="polite"></div></div>
-  <div id="hint">بزن رو صفحه، سکانس بعدی 👆</div>
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<section class="screen on" id="intro">
+  <h1>ریحون، امروز می‌خوام<br>یه چیزی رو بدم دستت</h1>
+  <p>آروم بگیرش، فقط همین یه دونه‌ست</p>
+  <button class="go" id="start" type="button">بده ببینم 🤲</button>
 </section>
 
-<section class="screen" id="credits">
-  <div id="roll">
-    <div>نقش اول<b>ریحون</b></div>
-    <div>خوشگل‌ترین بازیگر تاریخ سینما<b>بازم ریحون</b></div>
-    <div>نور صحنه<b>چشمای ریحون</b></div>
-    <div>موسیقی متن<b>صدای خنده‌ی ریحون</b></div>
-    <div>جلوه‌های ویژه<b>لازم نبود، خودش بود</b></div>
-    <div>کارگردان قلب من<b>ریحون</b></div>
-    <div>مسئول حال خوب من<b>حدس بزن کی 😌</b></div>
-    <div>عاشق دیوونه‌ش<b>من</b></div>
-    <div>با تشکر از<b>خدا، که تو رو سر راهم گذاشت</b></div>
-  </div>
+<section class="screen" id="play">
+  <div id="msg" aria-live="polite">این قلب منه.</div>
+  <button id="hold" type="button" aria-label="قلب رو نگه دار">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#26305e" stroke-width="5"/>
+      <circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#ffd9a0" stroke-width="5" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 100)"/>
+      <path id="heart" fill="#ff3d68" d="M100 152 C40 112 42 62 74 58 C89 56 97 66 100 75 C103 66 111 56 126 58 C158 62 160 112 100 152 Z"/>
+    </svg>
+  </button>
+  <div id="hint">انگشتتو بذار روش و نگهش دار 👆</div>
 </section>
 
 <section class="screen" id="end">
-  <div class="heart">❤️</div>
-  <p>اینجا معمولاً می‌نویسن «پایان».<br>ولی فیلم من و تو پایان نداره.</p>
-  <h2>عاشقتم ریحون</h2>
-  <button id="again" type="button">یه بار دیگه ببینیم؟ 🍿</button>
-</section>
-
-<div class="curtain r"></div><div class="curtain l"></div>
-
-<section class="screen on" id="ticket">
-  <div class="tk">
-    <div class="top">🎬 اکران خصوصی، فقط برای یک نفر</div>
-    <h1>من و ریحون</h1>
-    <dl>
-      <dt>ژانر</dt><dd>عاشقانه، خیلی عاشقانه</dd>
-      <dt>مهمون ویژه</dt><dd>خوشگل‌ترین دختر دنیا</dd>
-      <dt>صندلی</dt><dd>کنار من</dd>
-      <dt>مدت فیلم</dt><dd>یه عمر</dd>
-    </dl>
-    <div class="cut"><button id="start" type="button">بریم تو سالن 🍿</button></div>
-  </div>
+  <p>قلب من روزی صد هزار بار می‌زنه،<br>و هر بارش اسم تو رو میگه.</p>
+  <h2>عاشقتم، عشق من</h2>
+  <button class="go" id="again" type="button">دوباره بگیرش ❤️</button>
 </section>
 
 <script>
   const $ = id => document.getElementById(id);
-  const scenes = [
-    { p: '🎞️', c: '#3a3a3a', bw: true, t: 'اولش یه فیلم سیاه و سفید بود.\nیه پسر معمولی، با روزای معمولی...' },
-    { p: '🌈', c: '#c2255c', t: 'بعد تو اومدی،\nو کل فیلم رنگی شد.' },
-    { p: '😍', c: '#7b2cbf', t: 'تو هر سکانسی که می‌خندی،\nمن دیالوگم یادم میره.' },
-    { p: '🎥', c: '#1b4f9c', t: 'صحنه هر چقدرم شلوغ باشه،\nچشمای من فقط دنبال توئه.' },
-    { p: '🤝', c: '#a8441a', t: 'بهترین جای فیلم اونجاست که دستت تو دستمه.\nدلم می‌خواد همون‌جا بزنم رو استُپ.' },
-    { p: '🔁', c: '#0f6b5c', t: 'اگه هزار بار از اول پخشش کنن،\nهر هزار بار عاشق تو میشم.' },
-    { p: '👑', c: '#b3123f', t: 'تو نقش اول این فیلم نیستی...\nتو کل فیلمی، ریحون.' }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines = [
+    'حسش می‌کنی؟',
+    'اسمت که میاد رو گوشیم،\nهمین‌جوری میشه.',
+    'نگام که می‌کنی،\nتندتر میشه.',
+    'دستمو که می‌گیری...\nاصلاً یادش میره باید بزنه 😅',
+    'همه‌ی اتاقاشو گشتم،\nرو در همشون نوشته بود «ریحون».',
+    'کلیدشم خیلی وقته دست توئه.\nپسش نده، مال خودته.',
+    'حالا خوب نگاه کن،\nببین توش چی نوشته...'
   ];
-  let i = -1, busy = false, timer;
+  const STEP = 3400, TOTAL = lines.length * STEP;
+  let held = false, done = true, time = 0, last = 0, nextBeat = 0, shown = -1;
 
   function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
-
-  function next() {
-    if (busy) return;
-    busy = true;
-    if (++i >= scenes.length) { credits(); return; }
-    const s = scenes[i], box = $('scene');
-    box.classList.add('out');
-    setTimeout(() => {
-      box.querySelector('.pic').textContent = s.p;
-      box.querySelector('.txt').textContent = s.t;
-      $('film').style.backgroundColor = s.c;
-      $('film').classList.toggle('bw', !!s.bw);
-      box.classList.remove('out');
-      setTimeout(() => busy = false, 500);
-    }, 450);
+  function say(t) {
+    $('msg').style.opacity = 0;
+    setTimeout(() => { $('msg').innerText = t; $('msg').style.opacity = 1; }, 300);
   }
-  function credits() {
-    show('credits');
-    clearTimeout(timer);
-    timer = setTimeout(finish, 21000);
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+  function begin() {
+    time = 0; shown = -1; held = false; done = false; parts = [];
+    $('ring').style.strokeDashoffset = 100;
+    say('این قلب منه.');
+    $('hint').textContent = 'انگشتتو بذار روش و نگهش دار 👆';
+    show('play');
+  }
+  function press() {
+    if (done || held) return;
+    held = true; last = performance.now(); nextBeat = 0;
+    $('hint').textContent = 'همین‌جوری نگهش دار...';
+    requestAnimationFrame(tick);
+  }
+  function release() {
+    if (!held) return;
+    held = false; buzz(0);
+    if (!done) $('hint').textContent = 'ولش نکن 🥺 دوباره بگیرش';
+  }
+  function beat(k) {
+    buzz([40, 90, 65]);
+    if (calm || !$('heart').animate) return;
+    $('heart').animate([
+      { transform: 'scale(1)' }, { transform: 'scale(' + (1.12 + k * .1) + ')', offset: .2 },
+      { transform: 'scale(1.02)', offset: .4 }, { transform: 'scale(' + (1.08 + k * .08) + ')', offset: .6 },
+      { transform: 'scale(1)' }
+    ], { duration: 430, easing: 'ease-out' });
+    const w = document.createElement('span');
+    w.className = 'wave';
+    $('hold').appendChild(w);
+    w.animate([{ transform: 'scale(.8)', opacity: .8 }, { transform: 'scale(1.9)', opacity: 0 }], { duration: 1100, easing: 'ease-out', fill: 'forwards' });
+    setTimeout(() => w.remove(), 1100);
+  }
+  function tick(now) {
+    if (!held) return;
+    time += Math.min(now - last, 100); last = now;
+    const k = Math.min(time / TOTAL, 1);
+    $('ring').style.strokeDashoffset = 100 - k * 100;
+    if (now >= nextBeat) { beat(k); nextBeat = now + 1000 - k * 480; }
+    const n = Math.min(Math.floor(time / STEP), lines.length - 1);
+    if (n !== shown) { shown = n; say(lines[n]); }
+    if (k >= 1) { finish(); return; }
+    requestAnimationFrame(tick);
   }
   function finish() {
-    if (!$('credits').classList.contains('on')) return;
-    clearTimeout(timer);
-    show('end');
-    hearts(30);
-  }
-  function hearts(n) {
-    const set = ['❤️', '💖', '💕', '🌹', '✨', '🍿'];
-    for (let k = 0; k < n; k++) setTimeout(() => {
-      const h = document.createElement('span'), d = 4 + Math.random() * 4;
-      h.className = 'fly';
-      h.setAttribute('aria-hidden', 'true');
-      h.textContent = set[Math.floor(Math.random() * set.length)];
-      h.style.left = Math.random() * 92 + '%';
-      h.style.fontSize = 20 + Math.random() * 20 + 'px';
-      h.style.animationDuration = d + 's';
-      h.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
-      h.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), d * 1000);
-    }, k * 130);
-  }
-  function play() {
-    i = -1; busy = false;
-    $('scene').classList.add('out');
-    show('film');
-    next();
+    done = true; held = false;
+    buzz([60, 60, 60, 60, 220]);
+    show('');
+    spell();
+    setTimeout(() => show('end'), 1900);
   }
 
-  $('start').addEventListener('click', () => {
-    play();
-    setTimeout(() => document.body.classList.add('open'), 300);
+  $('start').addEventListener('click', begin);
+  $('again').addEventListener('click', begin);
+  const h = $('hold');
+  h.addEventListener('pointerdown', e => { try { h.setPointerCapture(e.pointerId); } catch (x) {} press(); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => h.addEventListener(t, release));
+  h.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } });
+  h.addEventListener('keyup', release);
+  h.addEventListener('blur', release);
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
+
+  // background stars, and the particles that write her name
+  const cv = $('cv'), c = cv.getContext('2d');
+  const colors = ['#ff3d68', '#ff8aa3', '#ffd9a0', '#ffffff'];
+  let W, H, stars = [], parts = [];
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    c.setTransform(d, 0, 0, d, 0, 0);
+    stars = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.5 + .4, p: Math.random() * 6.3 }));
+    if (parts.length) { const t = targets(); parts.forEach((p, i) => { const q = t[i % t.length]; p.tx = q[0]; p.ty = q[1]; }); }
+  }
+  function targets() {
+    const o = document.createElement('canvas'), x = o.getContext('2d');
+    o.width = W; o.height = H;
+    let f = Math.min(W * .42, 190, H * .26);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = 'rtl';
+    x.font = '900 ' + f + 'px Vazirmatn, Tahoma, sans-serif';
+    const w = x.measureText('ریحون').width;
+    if (w > W * .84) x.font = '900 ' + f * W * .84 / w + 'px Vazirmatn, Tahoma, sans-serif';
+    x.fillText('ریحون', W / 2, H * .29);
+    const a = x.getImageData(0, 0, o.width, o.height).data, out = [];
+    for (let y = 0; y < o.height; y += 4) for (let i = 0; i < o.width; i += 4)
+      if (a[(y * o.width + i) * 4 + 3] > 128) out.push([i, y]);
+    return out.length ? out : [[W / 2, H * .29]];
+  }
+  function spell() {
+    parts = targets().map(q => {
+      const a = Math.random() * 6.3, v = 4 + Math.random() * 13;
+      return { x: W / 2, y: H / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, tx: q[0], ty: q[1], r: 1.3 + Math.random() * 1.5, p: Math.random() * 6.3, c: colors[Math.floor(Math.random() * colors.length)] };
+    });
+  }
+  addEventListener('pointerdown', e => {
+    if (!$('end').classList.contains('on') || e.target.closest('button')) return;
+    buzz(40);
+    parts.forEach(p => {
+      const dx = p.x - e.clientX, dy = p.y - e.clientY, d = Math.hypot(dx, dy) || 1;
+      if (d < 170) { const f = (170 - d) / 9; p.vx += dx / d * f; p.vy += dy / d * f; }
+    });
   });
-  $('film').addEventListener('click', next);
-  $('film').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
-  // a tap skips the credits, but not one left over from the last scene
-  $('credits').addEventListener('click', () => { if (+getComputedStyle($('credits')).opacity > .95) finish(); });
-  $('again').addEventListener('click', play);
+  function draw(t) {
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = '#fff';
+    stars.forEach(s => { c.globalAlpha = calm ? .5 : .3 + .3 * Math.sin(t / 900 + s.p); c.beginPath(); c.arc(s.x, s.y, s.r, 0, 6.3); c.fill(); });
+    c.globalAlpha = 1;
+    parts.forEach(p => {
+      p.vx = (p.vx + (p.tx - p.x) * .012) * .9;
+      p.vy = (p.vy + (p.ty - p.y) * .012) * .9;
+      p.x += p.vx; p.y += p.vy;
+      c.fillStyle = p.c;
+      c.beginPath(); c.arc(p.x, p.y, p.r + (calm ? 0 : .5 * Math.sin(t / 350 + p.p)), 0, 6.3); c.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  size();
+  addEventListener('resize', size);
+  if (document.fonts) document.fonts.load('900 80px Vazirmatn', 'ریحون').catch(() => {});
+  requestAnimationFrame(draw);
 </script>
-<script data-goatcounter="https://aref80.goatcounter.com/count" data-goatcounter-settings='{"path": "/movie"}' async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://aref80.goatcounter.com/count" data-goatcounter-settings='{"path": "/heart"}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
