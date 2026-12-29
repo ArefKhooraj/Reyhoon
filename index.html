@@ -3,194 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>احضاریه‌ی فوری 🚨</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>جلسه‌ی محرمانه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Vazirmatn', sans-serif;
-    background: #ffd447; color: #1f2a44;
-    line-height: 1.9; min-height: 100vh; overflow-x: hidden;
-    display: flex; padding: 24px 16px;
-    -webkit-tap-highlight-color: transparent;
-  }
-  main { width: 100%; max-width: 440px; margin: auto; }
-  .paper { background: #fff; border: 3px solid #1f2a44; border-radius: 22px; padding: 22px 20px 24px; text-align: center; position: relative; }
-  .paper.in { animation: in .45s cubic-bezier(.3,1.4,.5,1); }
-  @keyframes in { from { transform: translateY(30px) rotate(-2deg); opacity: 0; } }
-  .court { font-size: 15px; font-weight: 500; }
-  h1 { font-size: 29px; font-weight: 900; line-height: 1.5; }
-  h2 { font-size: 24px; font-weight: 900; line-height: 1.6; color: #d7263d; }
-  p { font-size: 18px; margin-top: 8px; }
-  .mug { width: 220px; max-width: 75%; display: block; margin: 12px auto; border: 3px solid #1f2a44; border-radius: 14px; background: #dff1ea; }
-  .mug.shake { animation: shake .5s; }
-  @keyframes shake { 25% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-3deg); } }
-  .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-  button {
-    font: 700 17px 'Vazirmatn', sans-serif; color: #1f2a44; background: #fff;
-    border: 3px solid #1f2a44; border-radius: 16px; padding: 12px 18px;
-    cursor: pointer; touch-action: manipulation; width: 100%;
-  }
-  button.main { background: #d7263d; color: #fff; }
-  button:active { transform: translateY(2px); }
-  .reply { background: #ffeeb0; border-radius: 16px; padding: 14px 16px; margin-top: 18px; font-size: 18px; font-weight: 700; }
-  .rules { list-style: none; text-align: right; font-size: 17px; margin-top: 14px; }
-  .rules li { padding: 9px 0; border-top: 2px dashed #c9cedb; }
-  .stamp {
-    position: absolute; top: 74px; left: 10px; border: 4px solid #d7263d; color: #d7263d; background: #fff;
-    border-radius: 12px; font-size: 25px; font-weight: 900; line-height: 1.5; padding: 2px 14px; transform: rotate(-14deg);
-    animation: stamp .4s .7s cubic-bezier(.5,0,.9,.6) backwards;
-  }
-  @keyframes stamp { from { transform: rotate(-14deg) scale(4); opacity: 0; } }
-  .love { margin-top: 18px; padding-top: 16px; border-top: 3px solid #1f2a44; font-weight: 500; }
-  .love b { display: block; font-size: 25px; font-weight: 900; color: #d7263d; margin-top: 4px; }
-  #run.free { position: fixed; z-index: 20; width: auto; margin: 0; white-space: nowrap; transition: left .18s ease-out, top .18s ease-out; touch-action: none; }
-  .bit { position: fixed; top: -50px; z-index: 30; pointer-events: none; animation: rain linear forwards; }
-  @keyframes rain { to { transform: translateY(115vh) rotate(var(--r)); } }
-  @media (prefers-reduced-motion: reduce) { .paper.in, .mug.shake, .stamp { animation: none; } }
+  html, body { height: 100%; }
+  body { font-family: 'Vazirmatn', sans-serif; background: #e9efe6; color: #1d2b24; line-height: 1.8; -webkit-tap-highlight-color: transparent; }
+  #app { height: 100vh; height: 100dvh; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; }
+  header { background: #1f4d3a; color: #fff; padding: 12px 18px; }
+  header h1 { font-size: 18px; font-weight: 700; line-height: 1.6; }
+  header p { font-size: 13px; color: #c9ddd1; }
+  #log { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 14px; overscroll-behavior: contain; }
+  .row { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; animation: up .25s ease-out; }
+  .row.same { margin-top: 4px; }
+  @keyframes up { from { opacity: 0; transform: translateY(8px); } }
+  .av { flex: 0 0 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 18px; line-height: 1; }
+  .same .av { visibility: hidden; }
+  .b { background: #fff; border-radius: 16px; padding: 7px 14px 8px; max-width: 78%; font-size: 16.5px; }
+  .b b { display: block; font-size: 13.5px; font-weight: 700; }
+  .her { flex-direction: row-reverse; }
+  .her .b { background: #1f4d3a; color: #fff; }
+  .last .b { background: #1f4d3a; color: #fff; font-size: 19px; padding: 14px 18px; max-width: 86%; }
+  .last .b b { color: #bfe3cd; }
+  .sys { text-align: center; margin: 18px 0 6px; font-size: 14px; animation: up .25s ease-out; }
+  .sys span { background: #d3dfd2; border-radius: 99px; padding: 5px 16px; display: inline-block; }
+  .dots { display: flex; gap: 5px; padding: 9px 2px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: #8ba396; animation: dot 1s infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 40% { transform: translateY(-5px); } }
+  #foot { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; min-height: 58px; }
+  #foot span { text-align: center; font-size: 14px; color: #4d6357; }
+  button { font: 500 16px 'Vazirmatn', sans-serif; color: #1f4d3a; background: #fff; border: 1.5px solid #1f4d3a; border-radius: 14px; padding: 10px 16px; cursor: pointer; touch-action: manipulation; }
+  button:active { background: #d3dfd2; }
+  @media (prefers-reduced-motion: reduce) { .row, .sys, .dots i { animation: none; } }
 </style>
 </head>
 <body>
-<main id="app"></main>
-
-<template id="basil">
-  <svg class="mug" viewBox="0 0 220 210" role="img" aria-label="عکس متهم: یه گلدون ریحون">
-    <g stroke="#a9cfc0" stroke-width="2"><path d="M0 40H220M0 80H220M0 120H220M0 160H220"/></g>
-    <g fill="#3f9b57" stroke="#1f2a44" stroke-width="3">
-      <path d="M110 74 Q54 78 44 40 Q92 26 110 74Z"/><path d="M110 74 Q166 78 176 40 Q128 26 110 74Z"/>
-      <path d="M110 80 Q80 40 110 8 Q140 40 110 80Z" fill="#56b870"/>
-    </g>
-    <path d="M58 76 H162 L150 176 H70 Z" fill="#ef7f5a" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round"/>
-    <rect x="50" y="68" width="120" height="20" rx="8" fill="#f79a78" stroke="#1f2a44" stroke-width="3"/>
-    <g stroke="#1f2a44" stroke-width="3" stroke-linecap="round" fill="none">
-      <path d="M80 101l-7-5M85 97l-4-7M140 101l7-5M135 97l4-7"/>
-      <path class="mouth" d="M100 125 Q110 135 120 125"/>
-    </g>
-    <circle cx="88" cy="108" r="8" fill="#1f2a44"/><circle cx="132" cy="108" r="8" fill="#1f2a44"/>
-    <circle cx="91" cy="105" r="2.6" fill="#fff"/><circle cx="135" cy="105" r="2.6" fill="#fff"/>
-    <circle cx="79" cy="123" r="7" fill="#ff9fb0"/><circle cx="141" cy="123" r="7" fill="#ff9fb0"/>
-    <rect x="48" y="146" width="124" height="46" rx="6" fill="#1f2a44"/>
-    <text x="110" y="166" text-anchor="middle" fill="#fff" font-family="Vazirmatn" font-weight="700" font-size="15">متهم: ریحون</text>
-    <text x="110" y="184" text-anchor="middle" fill="#ffd447" font-family="Vazirmatn" font-weight="500" font-size="12">خطر: زیادی خوشگل</text>
-  </svg>
-</template>
+<div id="app">
+  <header>
+    <h1>جلسه‌ی داخلی (محرمانه)</h1>
+    <p id="who">مغز، قلب، چشم‌ها، معده، حافظه، دست‌ها</p>
+  </header>
+  <div id="log" role="log" aria-live="polite"></div>
+  <div id="foot"></div>
+</div>
 
 <script>
-  const app = document.getElementById('app');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cases = [
-    { h: 'اتهام اول: سرقت قلب', t: 'متهم در روز روشن قلب شاکی رو برداشته، و پسش هم نداده.',
-      a: [['کار من نبود 😇', 'دوربینا دیدن عزیزم. با همون چشمات برش داشتی 📹'], ['برداشتم، خوبم کردم 😎', 'اعتراف ثبت شد. متهم هم پررو تشریف دارن هم خوشگل 😂']] },
-    { h: 'اتهام دوم: خوشگلی غیرمجاز', t: 'حد مجاز خوشگلی ۱۰۰ بوده، متهم با ۹۸۰ از جلوی دوربین رد شده.',
-      a: [['ذاتیه، دست خودم نیست 💅', 'کارشناس تأیید کرد که ذاتیه. جرمت سنگین‌تر شد 😌'], ['دوربینتون خرابه 🙄', 'دوربین سالم بود، تو رو که دید خراب شد 📸💥']] },
-    { h: 'اتهام سوم: اخلال در کار', t: 'شاکی سر کار، به جای کار کردن، زل زده به عکس متهم و لبخند زده. همکاراش نگرانشن.',
-      a: [['به من چه، کارشو بکنه 😂', 'شاکی: «کار؟ کدوم کار؟» 😍'], ['کدوم عکسم؟ 👀', 'همه‌شون. الان قاضی هم پرونده رو ول کرده داره عکسا رو می‌بینه 🤦‍♂️']] },
-    { h: 'اتهام چهارم: خنده‌ی خطرناک', t: 'متهم خندیده و زانوهای شاکی شل شده. خسارت وارده: دو عدد زانو.',
-      a: [['الانم دارم می‌خندم 😂', 'تکرار جرم جلوی چشم قاضی! یه زانو هم از قاضی رفت 🦵'], ['من؟ من خیلی جدیم 😐', 'دروغ نگو، گوشه‌ی لبت تکون خورد، دیدیم 👀']] }
+  const log = document.getElementById('log'), foot = document.getElementById('foot');
+  const M = {
+    m: ['مغز', '🧠', '#3b5bab'], g: ['قلب', '❤️', '#c02c4b'], c: ['چشم‌ها', '👀', '#7a4bab'],
+    d: ['معده', '🍽️', '#a85a10'], h: ['حافظه', '💾', '#0f7480'], s: ['دست‌ها', '🤲', '#52701c'], me: ['من', '🙂', '#1f4d3a']
+  };
+  const talk = [
+    ['m', 'همه هستن؟ شروع کنیم.'],
+    ['m', 'امروز خیلی کار داریم. لطفاً تمرکز.'],
+    ['g', 'ریحون'],
+    ['m', 'قلب، هنوز شروع نکردیم.'],
+    ['g', 'ببخشید. بفرمایید.'],
+    ['g', 'ریحون'],
+    ['c', 'عکسشو باز کردم.'],
+    ['m', 'کی گفت باز کنی؟'],
+    ['c', 'کسی نگفت. خودم صلاح دیدم.'],
+    ['d', 'یه سؤال فنی. چرا من پروانه دارم؟ ناهار که قیمه بود.'],
+    ['h', 'رمز کارت بانکی رو پاک کردم، جا برای خنده‌هاش کم بود.'],
+    ['m', 'چیکار کردی؟'],
+    ['h', 'از چهارده زاویه دارمش. بفرستم؟'],
+    ['m', 'نه. ما الان وسط کاریم.'],
+    ['m', 'بفرست.'],
+    ['s', 'ما فقط می‌خوایم بدونیم کِی دوباره دستشو می‌گیریم.'],
+    ['m', 'این تو دستور جلسه نیست.'],
+    ['g', 'کل دستور جلسه همینه.'],
+    ['m', 'خیلی خب، رأی می‌گیریم. کی موافقه کار رو ول کنیم و به ریحون فکر کنیم؟'],
+    ['g', 'موافق'],
+    ['c', 'موافق'],
+    ['d', 'موافق، بعدشم شام.'],
+    ['h', 'موافق. رأی‌گیریِ دیروز هم همین شد. پریروز هم.'],
+    ['s', 'دوتامون موافقیم.'],
+    ['m', '...'],
+    ['m', 'منم موافقم. از صبح داشتم بهش فکر می‌کردم، روم نمی‌شد بگم.'],
+    ['+', 'قلب، ریحون رو به گروه اضافه کرد'],
+    ['m', 'قلب، چیکار کردی؟'],
+    ['m', 'سلام ریحون. ما اینجا داشتیم خیلی جدی کار می‌کردیم.'],
+    ['c', 'وای خودشه.'],
+    ['m', 'عادی باشید.']
   ];
+  const replies = [
+    ['داشتم همه‌شو می‌خوندم', [['m', 'از کجاش؟'], ['h', 'از اولش.'], ['m', 'من استعفا میدم.'], ['g', 'من که حرفمو پس نمی‌گیرم.']]],
+    ['مغز، تو هم؟', [['m', 'من از همه زودتر بودم. فقط آبروداری می‌کردم.'], ['g', 'اعتراف کرد.'], ['h', 'ذخیره شد.']]],
+    ['برید سر کارتون', [['m', 'بالاخره یه آدم منطقی.'], ['m', 'الان بیشتر عاشقش شدم.'], ['g', 'دیدی؟ منم همین‌جوری شروع شد.']]]
+  ];
+  const final = ['me', 'ریحون، اینا رو ولشون کن، همیشه همینن.\nخلاصه‌ی جلسه اینه: از سر تا پام عاشق توئه، و یه رأی مخالف هم نداشتیم.'];
 
-  function el(tag, text, cls) {
-    const e = document.createElement(tag);
-    if (text) e.textContent = text;
-    if (cls) e.className = cls;
-    return e;
-  }
-  function page(...kids) {
-    const old = document.getElementById('run');
-    if (old) old.remove();
-    const p = el('section', '', 'paper in');
-    p.append(...kids);
-    app.replaceChildren(p);
-    scrollTo(0, 0);
-    return p;
-  }
-  function btn(text, fn, cls) { const b = el('button', text, cls); b.type = 'button'; b.onclick = fn; return b; }
-  function mug() { return document.getElementById('basil').content.firstElementChild.cloneNode(true); }
-  function box(...b) { const d = el('div', '', 'btns'); d.append(...b); return d; }
+  let prev = '', skip = null, runId = 0;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function intro() {
-    page(el('div', '🚨 دادگاه عالی عشق، شعبه‌ی قلب من', 'court'), el('h1', 'ریحون خانم، شما بازداشتین!'), mug(),
-      el('p', 'یه شاکی خوش‌تیپ ازتون شکایت کرده. چهار تا اتهام سنگین دارین.'),
-      box(btn('وا! مگه چیکار کردم؟ 😳', () => ask(0), 'main')));
-  }
-  function ask(i) {
-    const c = cases[i], m = mug(), b = box();
-    c.a.forEach(([label, answer]) => b.append(btn(label, () => {
-      const r = el('div', answer, 'reply');
-      r.setAttribute('role', 'status');
-      m.classList.add('shake');
-      m.querySelector('.mouth').setAttribute('d', 'M96 122 Q110 146 124 122 Z');
-      b.replaceWith(r, box(btn(i + 1 < cases.length ? 'اتهام بعدی 📂' : 'آخرین دفاع ⚖️', () => i + 1 < cases.length ? ask(i + 1) : plea(), 'main')));
-      r.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-    })));
-    page(el('h2', c.h), m, el('p', c.t), b);
-  }
+  // a tap on the chat hurries the next message
+  const wait = ms => new Promise(r => {
+    const t = setTimeout(go, ms);
+    function go() { clearTimeout(t); skip = null; r(); }
+    skip = go;
+  });
+  log.addEventListener('click', () => { if (skip) skip(); });
 
-  function plea() {
-    const says = ['کجا؟ 😂', 'فرار جرمه ها!', 'مأمورا بگیرینش 🚓', 'نفسم گرفت 🥵', 'ول کن دیگه 😅', 'باشه تسلیم 🏳️'];
-    let n = 0, lastMove = 0;
-    const run = btn('بی‌گناهم 😇');
-    run.id = 'run';
-    const flee = e => {
-      if (n >= says.length) { if (e.type === 'click' && Date.now() - lastMove > 600) verdict(); return; }
-      if (e.cancelable) e.preventDefault();
-      const now = Date.now();
-      if (now - lastMove < 250) return;
-      lastMove = now;
-      if (n === 0) {
-        const r = run.getBoundingClientRect();
-        document.body.appendChild(run);
-        run.classList.add('free');
-        run.style.left = r.left + 'px';
-        run.style.top = r.top + 'px';
-        run.getBoundingClientRect();
+  function put(node) {
+    const near = log.scrollHeight - log.scrollTop - log.clientHeight < 280;
+    log.append(node);
+    if (near) log.scrollTo({ top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
+    return node;
+  }
+  function row(k, fill, cls) {
+    const r = document.createElement('div');
+    r.className = 'row ' + (cls || '') + (prev === k ? ' same' : '');
+    const b = document.createElement('div');
+    b.className = 'b';
+    if (k !== 'her') {
+      const a = document.createElement('div');
+      a.className = 'av'; a.textContent = M[k][1]; a.setAttribute('aria-hidden', 'true');
+      r.append(a);
+      if (prev !== k) { const n = document.createElement('b'); n.textContent = M[k][0]; n.style.color = cls === 'last' ? '' : M[k][2]; b.append(n); }
+    }
+    b.append(fill);
+    r.append(b);
+    return r;
+  }
+  function textNode(t) { const d = document.createElement('div'); d.style.whiteSpace = 'pre-line'; d.textContent = t; return d; }
+  function dots() { const d = document.createElement('div'); d.className = 'dots'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>'; return d; }
+
+  async function say(list, cls) {
+    const id = runId;
+    for (const [k, t] of list) {
+      if (k === '+') {
+        await wait(1300);
+        if (id !== runId) return;
+        const s = document.createElement('div'), i = document.createElement('span');
+        s.className = 'sys'; i.textContent = t; s.append(i); put(s);
+        document.getElementById('who').textContent = 'مغز، قلب، چشم‌ها، معده، حافظه، دست‌ها، ریحون';
+        prev = '';
+        await wait(1500);
+        continue;
       }
-      run.textContent = says[n++];
-      const w = document.documentElement.clientWidth, h = innerHeight;
-      run.style.left = 10 + Math.random() * Math.max(0, w - run.offsetWidth - 20) + 'px';
-      // keep clear of the guilty button in the middle by using the top or bottom band
-      const top = n % 2 ? .05 : .8;
-      run.style.top = Math.min(h - run.offsetHeight - 12, h * (top + Math.random() * .1)) + 'px';
-    };
-    run.addEventListener('touchstart', flee, { passive: false });
-    ['pointerdown', 'mouseenter', 'click'].forEach(t => run.addEventListener(t, flee));
-    page(el('h2', 'متهم! آخرین دفاعت چیه؟'), mug(), el('p', 'خوب فکر کن. هر چی بگی، بعداً با بوس ازت پس می‌گیریم.'),
-      box(btn('گناهکارم 🙈', verdict, 'main'), run));
+      await wait(450);
+      if (id !== runId) return;
+      const ty = put(row(k, dots(), cls));
+      await wait(Math.min(700 + t.length * 32, 2300));
+      if (id !== runId) return;
+      const real = row(k, textNode(t), cls);
+      real.style.animation = 'none';
+      ty.remove(); put(real);
+      prev = k;
+      await wait(500 + t.length * 14);
+    }
   }
+  function note(t) { const s = document.createElement('span'); s.textContent = t; foot.replaceChildren(s); }
 
-  function verdict() {
-    const ul = el('ul', '', 'rules');
-    ['🤗 حبس ابد، تو بغل شاکی', '💋 روزی ده تا بوس. نقدی، قسطی قبول نمی‌کنیم', '🍕 نصف خوراکی‌های شاکی مال متهمه (بقیه‌شم خودش برمی‌داره)', '🚫 عفو، مرخصی و آزادی مشروط نداریم'].forEach(t => ul.append(el('li', t)));
-    const love = el('p', 'حالا شوخی به کنار، بهترین اتفاق زندگیم تویی. خنده‌ت رو با هیچی تو دنیا عوض نمی‌کنم.', 'love');
-    love.append(el('b', 'عاشقتم خوشگل خانم ❤️'));
-    const ok = btn('حکم رو قبول دارم 😘', () => {
-      rain(45);
-      const r = el('div', 'مأمور اجرای حکم داره میاد، بغلت رو باز کن 🏃‍♂️❤️', 'reply');
-      r.setAttribute('role', 'status');
-      ok.parentNode.replaceWith(r, box(btn('می‌خوام دوباره بازداشت شم 😂', intro)));
-      r.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-    }, 'main');
-    page(el('div', '⚖️ حکم نهایی دادگاه', 'court'), el('h1', 'ریحون خانم'), mug(), el('div', 'محکوم شد!', 'stamp'),
-      el('p', 'دادگاه بعد از دیدن چشمای متهم، این حکم رو صادر کرد:'), ul, love, box(ok));
-    rain(18);
+  async function run() {
+    const id = ++runId;
+    log.replaceChildren(); prev = '';
+    document.getElementById('who').textContent = 'مغز، قلب، چشم‌ها، معده، حافظه، دست‌ها';
+    note('برای جلو رفتن، روی چت بزن');
+    await say(talk);
+    if (id !== runId) return;
+    foot.replaceChildren(...replies.map(([t, ans]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t;
+      b.onclick = async () => {
+        note('...');
+        prev = ''; put(row('her', textNode(t), 'her')); prev = 'her';
+        await say(ans);
+        await wait(900);
+        prev = '';
+        await say([final], 'last');
+        const again = document.createElement('button');
+        again.type = 'button'; again.textContent = 'از اول بخون'; again.onclick = run;
+        foot.replaceChildren(again);
+      };
+      return b;
+    }));
+    log.scrollTo({ top: log.scrollHeight });
   }
-
-  function rain(n) {
-    if (calm) return;
-    const set = ['❤️', '😂', '😘', '🌿', '💋', '🎉'];
-    for (let i = 0; i < n; i++) setTimeout(() => {
-      const s = el('span', set[Math.floor(Math.random() * set.length)], 'bit'), d = 2.5 + Math.random() * 2.5;
-      s.setAttribute('aria-hidden', 'true');
-      s.style.left = Math.random() * 92 + '%';
-      s.style.fontSize = 20 + Math.random() * 18 + 'px';
-      s.style.animationDuration = d + 's';
-      s.style.setProperty('--r', (Math.random() * 500 - 250) + 'deg');
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), d * 1000);
-    }, i * 60);
-  }
-  intro();
+  run();
 </script>
-<script data-goatcounter="https://aref80.goatcounter.com/count" data-goatcounter-settings='{"path": "/court"}' async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://aref80.goatcounter.com/count" data-goatcounter-settings='{"path": "/group"}' async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
